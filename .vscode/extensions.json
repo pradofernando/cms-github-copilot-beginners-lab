@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "GitHub.copilot-chat",
+    "vscjava.vscode-java-pack",
+    "ms-python.python",
+    "ms-python.debugpy"
+  ]
+}

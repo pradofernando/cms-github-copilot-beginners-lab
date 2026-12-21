@@ -1,0 +1,154 @@
+.welcome {
+  position: relative; isolation: isolate; overflow: hidden; margin-top: 30px; border-radius: 24px;
+  background: var(--sky); box-shadow: inset 0 0 0 1px #639bfc21;
+}
+.campus { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.campus .landscape { width: 70%; right: -7%; mask-image: linear-gradient(90deg, transparent 5%, black 30%); }
+.campus img { position: absolute; bottom: 0; right: 15%; width: 39%; height: auto; }
+.welcome-copy { padding: clamp(28px, 3.1vw, 44px) 0 clamp(32px, 3.2vw, 46px) clamp(26px, 3.3vw, 46px); width: 49%; }
+.schedule, .schedule span, .welcome-actions, #tour-start, .destination-link, .setup h2, .setup button {
+  display: flex; align-items: center;
+}
+.schedule { color: var(--blue); font-size: 14px; font-weight: 650; gap: 14px; }
+.schedule span { gap: 7px; }
+.schedule span + span { border-left: 1px solid var(--chip-edge); padding-left: 14px; }
+.schedule svg { width: 17px; height: 17px; }
+#welcome-title { font-size: clamp(32px, 4vw, 54px); line-height: 1.06; margin: 18px 0 15px; }
+#welcome-title span { display: block; color: var(--blue); }
+.welcome-copy p { color: var(--hero-text); line-height: 1.55; font-size: clamp(16px, 1.27vw, 18px); max-width: 490px; }
+.welcome-copy strong { color: var(--ink); font-weight: 650; }
+.welcome-actions { gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.welcome-actions .primary, #tour-start { height: 48px; border-radius: 12px; padding-inline: 21px; }
+#tour-start {
+  justify-content: center; gap: 9px; font-weight: 650; background: var(--paper);
+  border: 1px solid var(--chip-edge); color: var(--ink); transition: border-color .18s;
+}
+#tour-start:hover, .setup button:hover { color: var(--blue); border-color: var(--blue); }
+#tour-start svg { color: var(--blue); }
+
+.overview, .course { margin-top: 36px; }
+#home h2 { font-size: clamp(22px, 2.1vw, 28px); }
+#home h2 + p, .destinations p, .course p, #tour p { margin-top: 8px; color: var(--muted); line-height: 1.55; }
+.overview > p, .course section > p { font-size: 16px; }
+.destinations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+.destinations a {
+  display: flex; flex-direction: column; position: relative; padding: 23px 25px 21px;
+  border: 1px solid var(--line); border-radius: 18px; background-color: var(--paper);
+  background-image: radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent) 9%, transparent), transparent 64%);
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.destinations a::before {
+  content: ""; position: absolute; right: 0; top: 0; width: 54%; height: 78px; border-top-left-radius: inherit;
+  background-color: var(--accent); opacity: .17; mask: url("contours.svg") top left / cover; transform: scaleX(-1);
+}
+.destinations a:is(:hover, :focus-visible) {
+  transform: translateY(-3px); box-shadow: 0 7px 20px #24468514; border-color: var(--accent);
+}
+.destinations h3 { margin: 14px 0 0; font-size: 20px; line-height: 1.25; letter-spacing: -.025em; }
+.destinations p { flex: 1; }
+.destination-link { margin-top: 19px; font-size: 14px; font-weight: 650; color: var(--accent); gap: 8px; }
+.destination-link svg { width: 17px; transition: transform .18s; }
+.destinations a:is(:hover, :focus-visible) .destination-link svg { transform: translateX(4px); }
+
+.course { display: grid; grid-template-columns: 1.75fr 1fr; gap: clamp(24px, 3vw, 48px); }
+.course section > p { margin-bottom: 20px; max-width: 66ch; }
+.course details { border-top: 1px solid var(--line); }
+.course details:last-child { border-bottom: 1px solid var(--line); }
+.course summary {
+  display: flex; align-items: center; gap: 14px; cursor: pointer; padding: 17px 0; list-style: none;
+  font-size: 17px; font-weight: 650; line-height: 1.3; letter-spacing: -.015em;
+}
+.course summary::-webkit-details-marker { display: none; }
+.course summary:hover { color: var(--blue); }
+.course summary svg { margin-left: auto; width: 16px; color: var(--muted); transition: transform .18s; }
+.course [open] summary svg { transform: rotate(90deg); }
+.course summary span {
+  color: var(--blue); background: var(--wash); padding: 6px 11px; border-radius: 8px;
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+.course details p { margin: 0 12px 10px 74px; max-width: 62ch; }
+.course details p:last-child { margin-bottom: 20px; }
+.course strong, #tour strong { color: var(--ink); font-weight: 650; }
+.setup { align-self: start; background: var(--paper); border: 1px solid var(--line); padding: 26px; border-radius: 18px; }
+#home .setup h2 { font-size: 21px; gap: 10px; }
+.setup h2 svg { width: 24px; height: 24px; color: var(--blue); }
+.setup ol, #tour ol { margin: 14px 0 0; padding-left: 22px; color: var(--muted); }
+.setup li, #tour li { margin-top: 9px; padding-left: 4px; }
+.setup li::marker, #tour li::marker { color: var(--blue); font-weight: 700; }
+.setup button {
+  width: 100%; border: 1px solid var(--line); color: var(--ink);
+  border-radius: 10px; padding: 10px 12px; justify-content: space-between; gap: 10px;
+  background-color: var(--soft); text-align: left; font-size: 14px;
+}
+.setup button svg { width: 17px; color: var(--blue); }
+#copy-prompt { width: calc(100% - 26px); margin: 10px 0 0 26px; }
+.setup .hints:last-child { margin-top: 18px; border-bottom: none; }
+.setup .hints summary { padding-bottom: 8px; }
+.setup .hints p { margin: 0; font-size: 14px; }
+.setup .hints ol { margin-top: 10px; }
+.setup .hints li::marker { font-size: 14px; }
+.training-note {
+  display: flex; gap: 13px; align-items: center; padding: 17px 22px; margin-top: 28px;
+  background-color: var(--soft); color: var(--muted); border-radius: 14px; font-size: 14px;
+}
+.training-note svg { color: var(--blue); }
+#tour { --accent: var(--blue); }
+#tour ol { margin-bottom: 20px; }
+#tour .primary { width: 100%; }
+
+@media (max-width: 1060px) {
+  .welcome { margin-top: 22px; }
+  .welcome-copy { width: 51%; }
+  .schedule { gap: 10px; font-size: 13px; }
+  .schedule span + span { padding-left: 10px; }
+  .welcome-actions .primary, #tour-start { padding-inline: 15px; }
+  .campus img { right: 12%; }
+  .destinations { gap: 13px; }
+  .destinations a, .setup { padding: 20px; }
+  .course { grid-template-columns: 1.5fr 1fr; }
+}
+@media (max-width: 840px) {
+  .course { grid-template-columns: 1fr; }
+  .destinations a { padding: 17px; }
+  .destinations h3 { font-size: 18px; }
+  .welcome-copy { width: 55%; }
+  .welcome-copy p { font-size: 15px; }
+  .campus img { right: 8%; width: 41%; }
+  .campus .landscape { right: -11%; }
+}
+@media (max-width: 740px) {
+  .welcome { margin-top: 16px; border-radius: 19px; }
+  .welcome-copy { padding: 24px 22px 0; width: auto; }
+  .welcome-copy p { max-width: 56ch; }
+  #welcome-title { font-size: clamp(28px, 7vw, 42px); margin: 14px 0 12px; }
+  .schedule { flex-wrap: wrap; row-gap: 5px; }
+  .welcome-actions { margin-top: 19px; }
+  .campus { position: relative; margin-top: 4px; height: min(47vw, 245px); }
+  .welcome { display: flex; flex-direction: column-reverse; }
+  .campus .landscape { width: min(130%, 820px); right: -7%; }
+  .campus img { width: min(72%, 377px); left: 1%; right: auto; }
+  .overview, .course { margin-top: 26px; }
+  .destinations { grid-template-columns: 1fr; margin-top: 15px; }
+  .destinations a { display: grid; grid-template-columns: 43px 1fr; gap: 5px 14px; padding: 19px; }
+  .destinations a::before { display: none; }
+  .destinations .emblem { grid-row: span 3; width: 43px; height: 43px; }
+  .destinations .emblem svg { width: 22px; }
+  .destinations h3, .destinations p { margin: 0; }
+  .destination-link { margin-top: 6px; }
+}
+@media (max-width: 475px) {
+  .course details p { margin-left: 0; }
+  .course summary { gap: 10px; font-size: 16px; }
+  .training-note { align-items: start; padding: 15px; }
+  .welcome-copy { padding: 22px 17px 0; }
+  .schedule { font-size: 12px; gap: 7px; }
+  .schedule span { gap: 4px; }
+  .schedule span + span { padding-left: 7px; }
+  .welcome-actions { gap: 8px; }
+  .welcome-actions .primary, #tour-start { padding: 0 12px; height: 44px; gap: 6px; font-size: 14px; }
+}
+@media (max-width: 375px) {
+  #welcome-title { font-size: 26px; }
+  .welcome-actions .primary svg, .schedule svg { display: none; }
+  .welcome-actions .primary, #tour-start { padding: 0 8px; }
+}

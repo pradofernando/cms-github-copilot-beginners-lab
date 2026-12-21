@@ -1,0 +1,7 @@
+2026-03-15T09:14:10-04:00 INFO  ProviderApplication - CMS GitHub Copilot Beginners Lab started
+2026-03-15T09:14:18-04:00 INFO  ProviderController - GET /providers?state=VA&page=1 200
+2026-03-15T09:14:22-04:00 INFO  ProviderController - GET /providers/report?state=VA&asOf=2026-03-15
+2026-03-15T09:14:22-04:00 ERROR ProviderController - Could not complete license report (500)
+java.lang.NullPointerException
+    at gov.cms.lab.providers.legacy.LegacyReportBuilder.buildReport(LegacyReportBuilder.java:34)
+    at gov.cms.lab.providers.ProviderController.report(ProviderController.java:49)

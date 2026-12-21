@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-lab="cms-github-copilot-beginners-lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | CMS GitHub Copilot Beginners Lab</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="directory.css">
+  <link rel="stylesheet" href="panels.css">
+  <link rel="stylesheet" href="home.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home">
+        <svg aria-hidden="true"><use href="icons.svg#brand"/></svg>
+        <span>CMS GitHub Copilot <small>Beginners Lab</small></span>
+      </a>
+      <nav aria-label="Workspace">
+        <a href="#home"><svg><use href="icons.svg#home"/></svg>Home</a>
+        <a href="#directory"><svg><use href="icons.svg#people"/></svg>Directory</a>
+        <a href="#report"><svg><use href="icons.svg#report"/></svg>License report</a>
+        <a href="#saved"><svg><use href="icons.svg#bookmark"/></svg>Saved <span id="saved-count">0</span></a>
+      </nav>
+      <span class="synthetic"><svg><use href="icons.svg#flask"/></svg>Synthetic data</span>
+      <button id="theme" role="switch" aria-label="Dark mode" aria-checked="false">
+        <svg aria-hidden="true"><use href="icons.svg#sun"/></svg>
+        <svg aria-hidden="true"><use href="icons.svg#moon"/></svg>
+      </button>
+      <button id="help" class="icon" aria-label="Help and keyboard shortcuts" title="Keyboard shortcuts (?)"><svg><use href="icons.svg#help"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="home" hidden></div>
+    <section class="hero" aria-labelledby="title" hidden>
+      <div class="landscape" aria-label="Explore the region" role="group">
+        <button data-state="VA" aria-label="Virginia"><span>Virginia</span></button>
+        <button data-state="MD" aria-label="Maryland"><span>Maryland</span></button>
+        <button data-state="DC" aria-label="District of Columbia"><span>District of Columbia</span></button>
+        <button data-state="PA" aria-label="Pennsylvania"><span>Pennsylvania</span></button>
+      </div>
+      <div class="intro">
+        <h1 id="title">Provider Directory</h1>
+        <p id="subtitle">Explore providers and license details by state.</p>
+        <form id="search" role="search">
+          <svg><use href="icons.svg#search"/></svg>
+          <input id="query" type="search" aria-label="State name or abbreviation" placeholder="State or abbreviation" autocomplete="off" maxlength="32">
+          <kbd>/</kbd>
+          <button class="primary">Search <svg><use href="icons.svg#arrow"/></svg></button>
+        </form>
+        <div id="calendar" hidden>
+          <label for="as-of">As of</label>
+          <input type="date" id="as-of" min="0001-01-01" max="9999-12-01" value="2026-03-15" required>
+          <button class="primary" id="today">Today</button>
+        </div>
+        <div class="states" role="group" aria-label="Quick search">
+          <button data-state="">All states</button>
+          <button data-state="MD" title="Maryland">MD</button>
+          <button data-state="VA" title="Virginia">VA</button>
+          <button data-state="DC" title="District of Columbia">DC</button>
+          <button data-state="PA" title="Pennsylvania">PA</button>
+        </div>
+      </div>
+    </section>
+    <section id="results" aria-labelledby="heading" tabindex="-1" hidden>
+      <div class="toolbar">
+        <h2 id="heading">All providers</h2><span id="total" aria-live="polite"></span>
+        <span id="period"></span>
+        <div class="paging">
+          <label>Per page
+            <select id="page-size" aria-label="Providers per page">
+              <option>5</option><option selected>10</option><option>15</option><option>20</option>
+              <option>25</option><option>50</option><option value="all">All</option>
+              <option id="other" hidden></option><option value="custom">Custom&hellip;</option>
+            </select>
+          </label>
+          <div id="stepper" hidden>
+            <span id="position"></span>
+            <button class="icon" data-step="-1" aria-label="Previous page"><svg><use href="icons.svg#left"/></svg></button>
+            <button class="icon" data-step="1" aria-label="Next page"><svg><use href="icons.svg#right"/></svg></button>
+          </div>
+        </div>
+        <div id="layouts" role="group" aria-label="Display">
+          <button class="icon" data-layout="grid" aria-label="Grid view" title="Grid view"><svg><use href="icons.svg#grid"/></svg></button>
+          <button class="icon" data-layout="list" aria-label="List view" title="List view"><svg><use href="icons.svg#list"/></svg></button>
+        </div>
+      </div>
+      <div id="standings" role="group" aria-label="Filter by license standing" hidden></div>
+      <div id="message" role="status" hidden><p></p><button class="primary"></button></div>
+      <div id="cards"></div>
+      <div id="pages" role="navigation" aria-label="Pages"></div>
+    </section>
+    <noscript>Enable JavaScript to search the provider directory.</noscript>
+  </main>
+  <footer class="wrap">CMS GitHub Copilot Beginners Lab <span>&middot;</span> Fictional providers for training only</footer>
+  <template id="card">
+    <article>
+      <button class="open" aria-haspopup="dialog">
+        <span class="emblem"><svg><use/></svg></span>
+        <span class="identity"><strong></strong><span class="specialty"></span></span>
+        <span class="meta">
+          <span class="location"><svg><use href="icons.svg#pin"/></svg><span></span></span>
+          <span class="number"></span>
+        </span>
+        <span class="badge"></span>
+        <svg class="go"><use href="icons.svg#arrow"/></svg>
+      </button>
+      <button class="save icon"><svg><use href="icons.svg#bookmark"/></svg></button>
+    </article>
+  </template>
+  <dialog id="size-picker" aria-labelledby="size-title">
+    <button class="close icon" aria-label="Cancel"><svg><use href="icons.svg#close"/></svg></button>
+    <h2 id="size-title">Providers per page</h2>
+    <form>
+      <input id="custom-size" type="number" required min="1" max="2147483647" aria-label="Number of providers">
+      <button class="primary">Apply</button>
+    </form>
+  </dialog>
+  <dialog id="profile" aria-labelledby="name">
+    <button class="icon close" aria-label="Close profile"><svg><use href="icons.svg#close"/></svg></button>
+    <span class="emblem"><svg><use/></svg></span>
+    <h2 id="name"></h2><p class="specialty"></p>
+    <dl>
+      <div><dt>State</dt><dd id="state"></dd></div>
+      <div><dt>NPI</dt><dd><span id="npi"></span><button class="icon" id="copy" aria-label="Copy NPI" title="Copy NPI"><svg><use href="icons.svg#copy"/></svg></button></dd></div>
+      <div><dt>License on file</dt><dd class="badge"></dd></div>
+      <div><dt>Expiration date</dt><dd id="expiry"></dd></div>
+      <div id="standing-row" hidden><dt></dt><dd class="badge"></dd></div>
+    </dl>
+    <div class="actions">
+      <button class="save primary"><svg><use href="icons.svg#bookmark"/></svg><span></span></button>
+      <button class="icon" data-step="-1" aria-label="Previous provider"><svg><use href="icons.svg#left"/></svg></button>
+      <button class="icon" data-step="1" aria-label="Next provider"><svg><use href="icons.svg#right"/></svg></button>
+    </div>
+    <span id="feedback" role="status"></span>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button class="icon close" aria-label="Close help"><svg><use href="icons.svg#close"/></svg></button>
+    <h2 id="guide-title">CMS GitHub Copilot Beginners Lab</h2>
+    <p>Select a map pin to narrow the directory. Open a card for license details or bookmark it to build a shortlist on this device.</p>
+    <dl>
+      <div><dt>Focus state search</dt><dd><kbd>/</kbd></dd></div>
+      <div><dt>Change page or provider</dt><dd><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dd></div>
+      <div><dt>Save or unsave open provider</dt><dd><kbd>S</kbd></dd></div>
+      <div><dt>Switch day and night modes</dt><dd><kbd>D</kbd></dd></div>
+      <div><dt>Show help</dt><dd><kbd>?</kbd></dd></div>
+      <div><dt>Close a panel</dt><dd><kbd>Esc</kbd></dd></div>
+    </dl>
+    <p>Training data only. Never enter real provider or patient details.</p>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
