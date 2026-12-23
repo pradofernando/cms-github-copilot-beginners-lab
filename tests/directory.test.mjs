@@ -3,6 +3,31 @@ import test from "node:test";
 import {
   dateLabel, endpoint, localDay, pageLinks, readSaved, readSize, resultsFor, routeFor, stateQuery,
 } from "../web/directory.mjs";
+import { days, trackLabel } from "../web/setup.mjs";
+
+for (const [port, expected] of [
+  ["8080", "Java track"], [8080, "Java track"],
+  ["8000", "Python track"], [8000, "Python track"],
+  ["", "your track"], ["5173", "your track"], [undefined, "your track"],
+]) {
+  test(`setup labels port ${JSON.stringify(port)} as ${expected}`, () => {
+    assert.equal(trackLabel(port), expected);
+  });
+}
+
+test("each of the three days has a setup message for that day", () => {
+  assert.deepEqual(days.map(day => day.number), [1, 2, 3]);
+  for (const day of days) assert.equal(day.setupMessage, `Set me up for Day ${day.number}.`);
+});
+
+test("Day 1 hints follow the four symptoms in the bug hunt handout", () => {
+  assert.deepEqual(days[0].hints.map(hint => hint.heading), [
+    "Symptom 1 · Expired too early",
+    "Symptom 2 · Search finds nothing",
+    "Symptom 3 · Report won't load",
+    "Symptom 4 · Missing providers",
+  ]);
+});
 
 test("a first visit and the Home link open the same lab overview", () => {
   assert.equal(routeFor("").view, "home");

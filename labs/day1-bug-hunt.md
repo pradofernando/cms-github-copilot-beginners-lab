@@ -19,6 +19,17 @@
 | 3. The License report sometimes fails to load. | The License report opens on **All states**. Compare it with **MD**. |
 | 4. The provider total and the records visible across the pages disagree. | Try **Maryland** at **10 per page**. |
 
+## Lab log
+
+Use one row per symptom. Record what you observed before making a change.
+
+| Symptom | Inputs | Expected | Actual | Copilot technique that found it | Test name |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+
 ## Prompts to try
 
 > Walk me through the request I just made. Explain each step in plain language. Do not edit anything or give me the solution.

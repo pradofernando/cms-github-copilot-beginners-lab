@@ -36,9 +36,8 @@ Check prerequisites first. If a tool is missing or too old, explain what to inst
 ### Java
 
 1. Run `java -version` and `javac -version` separately. Both must be JDK 21 or newer.
-2. From `java/`, use `.\mvnw.cmd` on Windows or `sh mvnw` on macOS/Linux. Run `.\mvnw.cmd -q -DskipTests package` with the appropriate wrapper to prepare the build.
-3. Run `.\mvnw.cmd test` or `sh mvnw test`. Read the final test summary before proceeding.
-4. Start `.\mvnw.cmd spring-boot:run` or `sh mvnw spring-boot:run` in a dedicated terminal. Wait for the startup message and confirm the local page responds at http://127.0.0.1:8080/.
+2. From `java/`, run the tests once: `.\mvnw.cmd test` on Windows or `sh mvnw test` on macOS/Linux. Read the final summary and stop if the tests fail.
+3. Once the tests pass, start `.\mvnw.cmd spring-boot:run` or `sh mvnw spring-boot:run` from `java/` in a dedicated terminal. Wait for the startup message and confirm the local page responds at http://127.0.0.1:8080/.
 
 ### Python
 

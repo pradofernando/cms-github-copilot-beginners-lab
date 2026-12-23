@@ -6,7 +6,7 @@
 .campus .landscape { width: 70%; right: -7%; mask-image: linear-gradient(90deg, transparent 5%, black 30%); }
 .campus img { position: absolute; bottom: 0; right: 15%; width: 39%; height: auto; }
 .welcome-copy { padding: clamp(28px, 3.1vw, 44px) 0 clamp(32px, 3.2vw, 46px) clamp(26px, 3.3vw, 46px); width: 49%; }
-.schedule, .schedule span, .welcome-actions, #tour-start, .destination-link, .setup h2, .setup button {
+.schedule, .schedule span, .welcome-actions, #tour-start, .destination-link, .setup h2, .setup .copy {
   display: flex; align-items: center;
 }
 .schedule { color: var(--blue); font-size: 14px; font-weight: 650; gap: 14px; }
@@ -23,7 +23,7 @@
   justify-content: center; gap: 9px; font-weight: 650; background: var(--paper);
   border: 1px solid var(--chip-edge); color: var(--ink); transition: border-color .18s;
 }
-#tour-start:hover, .setup button:hover { color: var(--blue); border-color: var(--blue); }
+#tour-start:hover { color: var(--blue); border-color: var(--blue); }
 #tour-start svg { color: var(--blue); }
 
 .overview, .course { margin-top: 36px; }
@@ -31,6 +31,9 @@
 #home h2 + p, .destinations p, .course p, #tour p { margin-top: 8px; color: var(--muted); line-height: 1.55; }
 .overview > p, .course section > p { font-size: 16px; }
 .destinations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+[data-icon="find"] { --accent: #235fd4; --glow: #80baff; }
+[data-icon="licenses"] { --accent: #087a70; --glow: #5ee6cc; }
+[data-icon="shortlist"] { --accent: #8640c7; --glow: #d6a3ff; }
 .destinations a {
   display: flex; flex-direction: column; position: relative; padding: 23px 25px 21px;
   border: 1px solid var(--line); border-radius: 18px; background-color: var(--paper);
@@ -69,31 +72,56 @@
 .course details p { margin: 0 12px 10px 74px; max-width: 62ch; }
 .course details p:last-child { margin-bottom: 20px; }
 .course strong, #tour strong { color: var(--ink); font-weight: 650; }
-.setup { align-self: start; background: var(--paper); border: 1px solid var(--line); padding: 26px; border-radius: 18px; }
+.setup {
+  min-width: 0; align-self: start; background: var(--paper); border: 1px solid var(--line);
+  padding: 26px; border-radius: 18px; overflow-wrap: anywhere; font-size: 14px;
+}
 #home .setup h2 { font-size: 21px; gap: 10px; }
 .setup h2 svg { width: 24px; height: 24px; color: var(--blue); }
-.setup ol, #tour ol { margin: 14px 0 0; padding-left: 22px; color: var(--muted); }
-.setup li, #tour li { margin-top: 9px; padding-left: 4px; }
-.setup li::marker, #tour li::marker { color: var(--blue); font-weight: 700; }
-.setup button {
-  width: 100%; border: 1px solid var(--line); color: var(--ink);
-  border-radius: 10px; padding: 10px 12px; justify-content: space-between; gap: 10px;
-  background-color: var(--soft); text-align: left; font-size: 14px;
+.setup small { font-size: 14px; color: var(--muted); font-weight: 550; letter-spacing: normal; white-space: nowrap; }
+.setup [role="tablist"] {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  background: var(--soft); padding: 4px; margin: 18px 0 14px; border-radius: 12px;
 }
-.setup button svg { width: 17px; color: var(--blue); }
-#copy-prompt { width: calc(100% - 26px); margin: 10px 0 0 26px; }
-.setup .hints:last-child { margin-top: 18px; border-bottom: none; }
-.setup .hints summary { padding-bottom: 8px; }
-.setup .hints p { margin: 0; font-size: 14px; }
-.setup .hints ol { margin-top: 10px; }
-.setup .hints li::marker { font-size: 14px; }
+.setup [role="tab"] { min-height: 38px; font-weight: 650; color: var(--muted); border-radius: 9px; white-space: nowrap; }
+.setup [role="tab"]:hover { background: var(--paper); color: var(--blue); }
+.setup [role="tab"][aria-selected="true"] { background: var(--action); color: white; }
+.setup :is(button, summary):focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.setup code { white-space: normal; overflow-wrap: anywhere; font-size: 13px; color: var(--ink); }
+.setup h3, .hint h4 { margin: 16px 0 0; font-size: 16px; line-height: 1.4; letter-spacing: -.015em; }
+.setup .today { display: flex; justify-content: space-between; align-items: baseline; }
+.agenda { list-style: none; margin: 8px 0 16px; padding: 0 0 15px; border-bottom: 1px solid var(--line); }
+.agenda li { display: grid; grid-template-columns: 6em 1fr; gap: 10px; margin-top: 6px; }
+.setup .agenda strong { color: var(--blue); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.setup .copy-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px;
+  background: var(--soft); padding: 7px 8px 7px 12px; border-radius: 11px;
+}
+.copy-row code { flex: 1 1 11em; min-width: 0; user-select: text; }
+.setup h3 + .copy-row code { flex-basis: 100%; padding: 5px 4px 0 0; font: inherit; }
+.setup .copy { gap: 6px; padding: 6px 9px; margin-left: auto; background: var(--paper); border-radius: 7px; }
+.setup .copy svg { width: 16px; height: 16px; }
+.setup .copy, .hint button { color: var(--blue); font-weight: 650; }
+.setup .copy:hover, .hint button:hover { text-decoration: underline; }
+.setup .copy[data-feedback] svg { display: none; }
+.setup .copy[data-feedback="copied"] { background: var(--wash); color: var(--blue); }
+.setup .copy-row + p { margin-top: 16px; }
+.setup .hints { margin-top: 18px; border-bottom: 1px solid var(--line); }
+.setup .hints summary { font-size: 16px; padding: 13px 0; }
+.hint { padding: 14px 0; border-top: 1px solid var(--line); }
+.hint h4 { margin: 0; }
+.setup .hint p { margin: 6px 0 0; }
+.hint button { min-height: 34px; }
+.setup .hint p[id] { background: var(--wash); color: var(--ink); padding: 10px 12px; border-radius: 9px; }
 .training-note {
   display: flex; gap: 13px; align-items: center; padding: 17px 22px; margin-top: 28px;
   background-color: var(--soft); color: var(--muted); border-radius: 14px; font-size: 14px;
 }
 .training-note svg { color: var(--blue); }
 #tour { --accent: var(--blue); }
-#tour ol { margin-bottom: 20px; }
+#tour ol { margin: 14px 0 20px; padding-left: 22px; color: var(--muted); }
+#tour li { margin-top: 9px; padding-left: 4px; }
+#tour li::marker { color: var(--blue); font-weight: 700; }
 #tour .primary { width: 100%; }
 
 @media (max-width: 1060px) {

@@ -17,6 +17,7 @@ Continue your own work. For an instructor checkpoint, save your changes first an
 2. Write the acceptance criteria and a small test plan. Include the cases that matter to an analyst opening the file in a spreadsheet.
 3. Use a coding agent rather than **Reviewer** to implement one agreed behavior at a time. Use only fictional data. Inspect the output yourself.
 4. Run your [track tests](../README.md#build-and-test) and, if the browser changed, the UI tests. Ask **Reviewer** to review the diff and record which suggestions you accepted or rejected.
+   On a fork, GitHub targets the original repository by default. Change the base repository to your own fork before you create the pull request.
 
 ## Prompts to try
 
