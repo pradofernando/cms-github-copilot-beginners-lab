@@ -2,13 +2,17 @@
 
 In this three-day virtual lab, CMS developers learn to use GitHub Copilot by maintaining a **Provider Directory**.
 
-The class meets **9:00 AM-12:00 PM Eastern Time** each day. Choose Java or Python and follow the same exercises in the same browser interface.
+The class meets **9:00 AM-12:00 PM Eastern Time** each day. Choose **Java** or **Python**. Both tracks use the same browser interface and exercises.
 
 > [!IMPORTANT]
 > **Synthetic data only. Your fork is public: never add real data.**
 > Do not put real provider records, NPIs, patient or member information, PII, PHI, credentials, or internal system details in code, prompts, screenshots, logs, issues, or pull requests.
 
-[Course map](COURSE-MAP.md) | [Lab handouts](labs/) | [Purpose](#what-is-this-app-for) | [Quick start](#start-here-in-5-minutes) | [Java](#java-track) | [Python](#python-track) | [Walkthrough](#try-the-directory) | [API](#api-reference) | [Tests](#build-and-test) | [Troubleshooting](#troubleshooting)
+**[Start here in 5 minutes](#start-here-in-5-minutes)** | [Course map](COURSE-MAP.md) | [Lab handouts](labs/) | [Java](#java-track) | [Python](#python-track) | [Walkthrough](#try-the-directory)
+
+**Reference:** [Purpose](#what-is-this-app-for) | [How it works](#how-the-pieces-fit-together) | [API](#api-reference) | [Tests](#build-and-test) | [Troubleshooting](#troubleshooting)
+
+![Home page with Open directory and Quick tour below the course title, and Directory, License report and Saved in the top navigation.](docs/images/home.png)
 
 ## What is this app for?
 
@@ -24,26 +28,37 @@ For example, try changing the number of results on a page. The list changes, but
 
 | Day | What you practice | What you use in the app |
 | --- | --- | --- |
-| 1: Understand and debug | Give Copilot useful context, trace a request, make a small edit, and verify a symptom. | Directory search, license reports, the shared data, and a [sample log](samples/app.log). |
-| 2: Test and change | Turn a story into examples, write tests first, and plan a refactor that preserves behavior. | [Specialty-filter story](backlog/ISSUE-03-filter-by-specialty.md), track tests, and the report builder. |
-| 3: Review and extend | Review code critically, practice secure coding, and use instructions, agents, and skills. | The [CSV export story](backlog/ISSUE-05-export-csv.md) and your proposed changes. |
+| [1: Understand and debug](labs/day1-bug-hunt.md) | Give Copilot useful context, trace a request, make a small edit, and verify a symptom. | Directory search, license reports, the shared data, and a [sample log](samples/app.log). |
+| [2: Test and change](labs/day2-tests-and-refactor.md) | Turn a story into examples, write tests first, and plan a refactor that preserves behavior. | [Specialty-filter story](backlog/ISSUE-03-filter-by-specialty.md), track tests, and the report builder. |
+| [3: Review and extend](labs/day3-review-and-extend.md) | Review code critically, practice secure coding, and use instructions, agents, and skills. | The [CSV export story](backlog/ISSUE-05-export-csv.md) and your proposed changes. |
 
 The backlog files are **requests for future work**, not features you need to find in the starting interface. Follow the instructor's checkpoint for the current day.
 
 ## Start here in 5 minutes
 
-1. **Fork** the [CMS GitHub Copilot Beginners Lab](https://github.com/pradofernando/cms-github-copilot-beginners-lab). Leaving **Copy the main branch only** checked is fine. Class checkpoints come from the original repository.
-2. **Clone your fork.** In your fork, select **Code > HTTPS** and copy the URL. Replace `YOUR-FORK-URL` below with that address.
-3. **Open the repository root in VS Code.** You should see `db`, `java`, `python`, and `web` together. Opening only one track leaves out the shared resources.
-4. **Start one track.** In VS Code Chat, select **Lab Setup** in the agent picker and type `Set me up for Day 1.` Choose Java or Python and review each command before approval. The [Java](#java-track) and [Python](#python-track) commands below also work without an agent.
+1. **Fork the [course repository](https://github.com/pradofernando/cms-github-copilot-beginners-lab).** Leave **Copy the main branch only** checked. Class checkpoints come from the original repository.
+2. **Clone your fork.** On your fork's GitHub page, choose **Code > HTTPS** and copy the URL. Replace `YOUR-FORK-URL` with that address, then run these commands in a terminal:
 
-```powershell
-git clone YOUR-FORK-URL cms-github-copilot-beginners-lab
-cd cms-github-copilot-beginners-lab
-code .
-```
+   ```powershell
+   git clone YOUR-FORK-URL cms-github-copilot-beginners-lab
+   cd cms-github-copilot-beginners-lab
+   code .
+   ```
 
-If `code` is not on your PATH, use **File > Open Folder** in VS Code. The first run needs internet access to download dependencies. After that, the app uses the local API, local artwork, and an in-memory database. No database server, cloud subscription, API key, or front-end build is required.
+3. **Check the folder in VS Code.** You should see `db`, `java`, `labs`, `python`, and `web` together in Explorer. If `code .` didn't work, choose **File > Open Folder** and open `cms-github-copilot-beginners-lab`, not just one language folder.
+4. **Start one track.** In VS Code Chat, choose **Lab Setup** from the agent picker and send:
+
+   ```text
+   Set me up for Day 1.
+   ```
+
+   Choose Java or Python when prompted. Review each command before approving it.
+
+![Open the parent lab folder in VS Code and choose Lab Setup in Chat. Java 21 uses port 8080 and Python 3.11 or newer uses port 8000.](docs/images/lab-setup.svg)
+
+**Once the server starts**, leave its terminal open. Open [Java on port 8080](http://127.0.0.1:8080/) or [Python on port 8000](http://127.0.0.1:8000/). If you see the Home page pictured above, skip to [Try the directory](#try-the-directory). You don't need to start a second server.
+
+**No Lab Setup in Chat?** Follow the manual [Java](#java-track) or [Python](#python-track) instructions below. The first run needs internet access to download dependencies. After that, the app uses the local API, local artwork, and an in-memory database. No separate database server, cloud subscription, API key, or front-end build is required.
 
 ### Can't fork?
 
@@ -110,47 +125,71 @@ Open [the Python directory](http://127.0.0.1:8000/). Leave Uvicorn running and p
 
 ## Try the directory
 
-Open the local URL for your track, **not** the HTML file directly. **Home** explains the lab, offers a first search and outlines the three days. Choose **Open directory** to start exploring. Use **Home** in the navigation bar to return at any time.
+Open the local URL for your track, **not** the HTML file directly. Choose **Quick tour** for a guided first search, or follow the steps below. The purple numbers in the screenshots match the steps under each image. They aren't buttons in the app.
 
-For a clue during the [Day 1 bug hunt](labs/day1-bug-hunt.md), go to **Home > Start in VS Code > Day 1 hints**. Select any of the four questions to copy it, then paste it into Copilot Chat. Ask for one observation to make, not the solution.
+### Find today's handout and hints
 
-1. **Orient yourself.** A fresh browser starts with all 43 practices and 10 results per page. The count next to the heading is the total matching the current selection, not just the cards on screen.
-2. **Choose a state.** Enter `Maryland` or `MD`, use a quick-search button, or select the corresponding pin on the illustrated map. Choose **All states** to clear the filter. The illustration is a navigation aid, not a map of real locations.
-3. **Control the result size.** Open **Per page**. Choose 5, 10, 15, 20, 25, 50, **All**, or **Custom**. For example, Maryland has 11 practices. Choose 5 and use the arrows or numbered buttons to browse the three pages. A new size starts at page 1.
-4. **Compare layouts.** Use the grid and list buttons to switch between illustrated provider cards and compact rows. Open a provider for the state, specialty, synthetic NPI, license status on file, and expiration date. The arrows in the panel move through the current page.
-5. **Build a shortlist.** Use the bookmark on a card or **Save provider** in the detail panel. Open **Saved** to review those records. Select the bookmark again to remove a provider. **Copy NPI** copies only the fictional identifier.
-6. **Review licenses.** Open **License report**, choose an **As of** date, then narrow the report using the state pins or buttons. Select a standing to inspect that group. Select **All licenses** to clear it. The group counts describe the full state selection, not just the visible page.
-7. **Change the lighting.** Use the sun/moon switch in the header to toggle light and dark mode. The illustration changes with the theme. On a first visit, the page follows the system color preference.
+On **Home**, scroll to **You're set up**. The two pictures show the top and bottom of the same panel. The example uses Python; Java has the same controls.
+
+![Day 1 is selected above the handout path and schedule. Farther down, four hints are collapsed and the Shared prompt has a Copy button.](docs/images/day-panel.png)
+
+1. **Choose your day.** Open the file named under **Handout** in VS Code. For example, Day 1 uses [labs/day1-bug-hunt.md](labs/day1-bug-hunt.md). Switching tabs changes the schedule and guidance, not your Git branch.
+2. **Get a clue.** Expand **Day 1 · 4 hints**. Try a suggestion before selecting **Show more**. To ask Copilot for help, select **Copy** beside **Shared prompt**, paste it into Chat, and fill in the blanks with your observations.
+
+### Find and save a Maryland practice
+
+On **Home**, choose **Open directory**. A fresh browser starts with **43** fictional practices and **10** results per page.
+
+![Maryland results: 1 marks the MD search field, 2 marks Per page set to 5, and 3 marks the bookmark on Bluefin Health. The total is 11.](docs/images/directory.png)
+
+1. **Search for Maryland.** Enter `MD` and select **Search**, or choose the **MD** button or map pin. Look for **Maryland** with **11** matches. **All states** clears the filter.
+2. **Set Per page to 5.** The first page shows five cards (only the first row is pictured). The total stays at 11 because it counts every match. Use the arrows or page numbers to browse. Changing the page size returns you to page 1.
+3. **Bookmark Bluefin Health.** Select the bookmark in the top-right corner of its card, then open **Saved** to find it again. Open the practice to confirm its specialty is **Pediatrics**. Close the panel and select the bookmark again to remove it.
+
+**Other controls:** Switch between grid and list views, or choose **All** or **Custom** under **Per page**. The detail panel shows the state, synthetic NPI, license status on file, and expiration date. It also offers **Save provider**, **Copy NPI**, and arrows to move through the current page. The map is a navigation aid, not a map of real locations.
 
 ### Reading the license report
 
-The **license on file** is the value stored with the practice. The **report standing** is a view of that record for a chosen date. A difference between the two does not change the underlying record. For example, a practice can have an active license on file and appear in the report's upcoming renewals.
+Open **License report** and select **MD** there, even if you already chose Maryland in Directory. The example below uses dark mode.
+
+![Maryland report: 1 marks the March 15, 2026 date, 2 marks Expiring soon, and 3 marks Quartz Quay Care's April 14 expiration date.](docs/images/license-report.png)
+
+1. **Check the As of date.** Use **March 15, 2026**, the lab's starting date. The 30-day window ends April 14. **Today** switches to the current date on your device.
+2. **Select Expiring soon.** The list narrows to one practice. **All licenses** still shows 11 because the group counts cover all Maryland results.
+3. **Check the expiration date.** Quartz Quay Care expires **April 14, 2026**. Open its row to compare the two status labels. Close the panel and select **All licenses** to clear the filter.
+
+Why does Quartz Quay Care show both **Active** and **Expiring soon**? **License on file** is the stored value. The **report standing** tells you what needs attention on the chosen date. Changing that date does not change the record.
 
 | Standing | How to use it in the exercise |
 | --- | --- |
 | Active | Review active records outside the upcoming renewal group. |
 | Expiring soon | Inspect the next 30 days of renewals. The report displays the end of the window. |
-| Expired | Review records recorded or calculated as expired. |
+| Expired | Review licenses listed as expired or past their expiration date. |
 | Suspended | Review records marked suspended, separately from renewals. |
 
-The browser opens the report at **March 15, 2026** so the class can compare results. **Today** switches to your browser's current date. This is a calculation over one fictional dataset, not a historical audit trail.
+The report is a calculation over one fictional dataset, not a historical audit trail.
 
 ### Keyboard and preferences
 
 | Shortcut | Action |
 | --- | --- |
 | `/` | Focus state search in Directory or Saved. |
-| Left / Right arrow | Change pages, or move between providers in the open panel. |
+| Left / Right arrow | Change pages, move between providers in an open panel, or switch days when a day tab has focus. |
+| Home / End | With a day tab focused, jump to Day 1 or Day 3. |
 | `S` | Save or unsave the open provider. |
-| `D` | Switch light and dark modes. |
+| `D` | Switch light and dark modes outside dialogs, form fields, and day tabs. |
 | `?` | Open keyboard help. |
 | `Esc` | Close a dialog. |
 
-The browser saves the color choice, page size, and bookmarked provider IDs locally. It does not send these preferences to an account. Different browsers, hostnames, and ports have separate storage, so the two tracks can have different shortlists. Clearing site data removes those preferences. Restarting the API does not.
+Use the sun/moon switch in the header to change themes. The browser starts with your system preference and remembers your chosen theme, day tab, page size, and bookmarked provider IDs locally. Different browsers, hostnames, and ports have separate storage, so the two tracks can have different shortlists. Clearing site data removes those preferences. Restarting the API does not.
 
 ## How the pieces fit together
 
 Both applications serve the same [HTML page](web/index.html), styles, JavaScript, and original SVG artwork. Both read the same [schema](db/schema.sql) and [seed](db/seed.sql). You can run both on their default ports to compare behavior, but only one is needed for class.
+
+![A Maryland search goes from the shared browser page to either Java with Spring Boot and H2 or Python with FastAPI and SQLite. Both tracks load the same SQL files.](docs/images/provider-request.svg)
+
+To trace the search from the walkthrough, start with `GET /providers?state=MD&page=1&pageSize=5`. Follow the **Java** or **Python** column below to find the code that handles the request.
 
 | Follow this part of a request | Java | Python |
 | --- | --- | --- |

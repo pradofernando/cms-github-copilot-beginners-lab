@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img" aria-labelledby="title desc">
+  <title id="title">Open the whole repository, then use Lab Setup in VS Code Chat</title>
+  <desc id="desc">The top folder contains .github, db, java, labs, python and web. In Chat, choose Lab Setup and send "Set me up for Day 1." Pick one track and review each command before approving it. Java runs on port 8080 and Python on 8000.</desc>
+  <defs>
+    <g id="folder">
+      <path d="M0 3a3 3 0 0 1 3-3h6l4 4h9a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" fill="#4776d8"/>
+      <path d="M0 8h25v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" fill="#77a7fa"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="958" height="348" rx="21" fill="#f5f8ff" stroke="#cdd9f0" stroke-width="2"/>
+  <path d="M480 23v304" stroke="#cdd9f0" stroke-width="2"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#142646">
+    <g font-size="24" font-weight="700">
+      <text x="28" y="46">Open this folder in VS Code</text>
+      <text x="510" y="46">Choose Lab Setup in Chat</text>
+    </g>
+    <rect x="24" y="66" width="430" height="48" rx="10" fill="#dfebff" stroke="#9bb8ff"/>
+    <use href="#folder" transform="translate(42 79)"/>
+    <text x="81" y="97" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#163d97">cms-github-copilot-beginners-lab</text>
+    <path d="M54 114V307m0-165h24m-24 33h24m-24 33h24m-24 33h24m-24 33h24m-24 33h24" fill="none" stroke="#94acd5" stroke-width="2"/>
+    <g transform="translate(86 133)">
+      <use href="#folder" transform="scale(.82)"/>
+      <use href="#folder" transform="translate(0 33) scale(.82)"/>
+      <use href="#folder" transform="translate(0 66) scale(.82)"/>
+      <use href="#folder" transform="translate(0 99) scale(.82)"/>
+      <use href="#folder" transform="translate(0 132) scale(.82)"/>
+      <use href="#folder" transform="translate(0 165) scale(.82)"/>
+    </g>
+    <g font-family="Consolas, monospace" font-weight="600" font-size="19">
+      <text x="118" y="148">.github</text><text x="118" y="181">db</text>
+      <text x="118" y="214">java</text><text x="118" y="247">labs</text>
+      <text x="118" y="280">python</text><text x="118" y="313">web</text>
+    </g>
+    <g font-size="18" fill="#435779">
+      <text x="228" y="148">Agents and instructions</text><text x="228" y="181">Shared data</text>
+      <text x="228" y="214">Java track</text><text x="228" y="247">Daily handouts</text>
+      <text x="228" y="280">Python track</text><text x="228" y="313">Shared browser interface</text>
+    </g>
+    <rect x="510" y="66" width="422" height="100" rx="14" fill="#fff" stroke="#c3d3ed" stroke-width="1.5"/>
+    <path d="M533 86h18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-10l-7 5v-5h-1a4 4 0 0 1-4-4V90a4 4 0 0 1 4-4Z" stroke="#2853cc" stroke-width="2.4" stroke-linejoin="round" fill="#edf4ff"/>
+    <text x="568" y="103" font-size="19" font-weight="650" fill="#234dbf">Lab Setup</text>
+    <text x="529" y="142" font-family="Consolas, monospace" font-size="22" font-weight="600">Set me up for Day 1.</text>
+    <g font-size="19" fill="#435779">
+      <text x="510" y="200">Pick one track. Review each command</text>
+      <text x="510" y="226">before approval, then open its local URL.</text>
+    </g>
+    <rect x="510" y="249" width="198" height="78" rx="12" fill="#e1ebff"/>
+    <rect x="734" y="249" width="198" height="78" rx="12" fill="#d9f4ef"/>
+    <g font-size="20" text-anchor="middle" font-weight="700">
+      <text x="609" y="278" fill="#1e49ab">Java 21</text>
+      <text x="833" y="278" fill="#055e55">Python 3.11+</text>
+    </g>
+    <g font-size="19" text-anchor="middle">
+      <text x="609" y="307" fill="#1e49ab">Port 8080</text>
+      <text x="833" y="307" fill="#055e55">Port 8000</text>
+      <text x="721" y="294" font-size="16" fill="#435779">or</text>
+    </g>
+  </g>
+</svg>

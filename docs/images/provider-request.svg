@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img" aria-labelledby="title desc">
+  <title id="title">What happens when you select MD?</title>
+  <desc id="desc">The browser sends a Maryland search to the server that served the page. Spring Boot uses H2 on the Java track, port 8080. FastAPI uses SQLite on the Python track, port 8000. Both tracks load the same SQL files and return matching records to the browser.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#4565ac"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="348" rx="21" fill="#f5f8ff" stroke="#cdd9f0" stroke-width="2"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#142646">
+    <text x="28" y="45" font-size="25" font-weight="700">What happens when you select MD?</text>
+    <rect x="605" y="15" width="328" height="42" rx="9" fill="#172647"/>
+    <text x="769" y="43" font-family="Consolas, monospace" font-size="20" text-anchor="middle" fill="#e8f1ff">GET /providers?state=MD</text>
+    <g stroke="#4565ac" stroke-width="2.7" fill="none" marker-end="url(#arrow)">
+      <path d="M230 164H255Q268 164 268 151V131Q268 118 281 118H304" marker-start="url(#arrow)"/>
+      <path d="M230 200H255Q268 200 268 213V233Q268 246 281 246H304" marker-start="url(#arrow)"/>
+      <path d="M731 163H707Q694 163 694 150V131Q694 118 681 118H658" stroke-dasharray="5 4"/>
+      <path d="M731 201H707Q694 201 694 214V233Q694 246 681 246H658" stroke-dasharray="5 4"/>
+    </g>
+    <g fill="#fff" stroke="#c3d3ed" stroke-width="1.5">
+      <rect x="26" y="81" width="202" height="202" rx="15"/>
+      <rect x="733" y="81" width="201" height="202" rx="15"/>
+    </g>
+    <rect x="85" y="104" width="84" height="54" rx="6" stroke="#264fc2" stroke-width="3" fill="#e7efff"/>
+    <path d="M86 118h82" stroke="#264fc2" stroke-width="2.5"/>
+    <g fill="#264fc2"><circle cx="94" cy="111" r="2"/><circle cx="101" cy="111" r="2"/><circle cx="108" cy="111" r="2"/></g>
+    <rect x="100" y="127" width="54" height="22" rx="11" fill="#264fc2"/>
+    <text x="127" y="143" font-size="15" font-weight="700" fill="white" text-anchor="middle">MD</text>
+    <path d="M799 110h26l10 10h33v34h-69Z" fill="#bfd5fc" stroke="#264fc2" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M799 129h69" stroke="#264fc2" stroke-width="3"/>
+    <g text-anchor="middle">
+      <g font-size="21" font-weight="700">
+        <text x="127" y="190">Browser</text><text x="833" y="190">Shared SQL</text>
+      </g>
+      <g font-size="18" fill="#435779">
+        <text x="127" y="220">Sends the search</text><text x="127" y="245">and draws cards</text>
+        <text x="833" y="220">schema.sql</text><text x="833" y="245">seed.sql</text>
+      </g>
+      <rect x="307" y="73" width="348" height="90" rx="14" fill="#e1ebff" stroke="#b3caff"/>
+      <rect x="307" y="201" width="348" height="90" rx="14" fill="#d9f4ef" stroke="#9ed9ce"/>
+      <text x="481" y="110" font-size="22" font-weight="700" fill="#1e49ab">Java on 8080</text>
+      <text x="481" y="139" font-size="19" fill="#1e49ab">Spring Boot + H2</text>
+      <text x="481" y="188" font-size="16" font-weight="700" letter-spacing="1" fill="#435779">OR</text>
+      <text x="481" y="238" font-size="22" font-weight="700" fill="#055e55">Python on 8000</text>
+      <text x="481" y="267" font-size="19" fill="#055e55">FastAPI + SQLite</text>
+      <g font-size="19" font-weight="700" fill="#435779">
+        <text x="127" y="324" font-family="Consolas, monospace">web/</text>
+        <text x="481" y="324">Only one server is needed.</text>
+        <text x="833" y="324" font-family="Consolas, monospace">db/</text>
+      </g>
+    </g>
+  </g>
+</svg>
