@@ -212,6 +212,7 @@ The examples use the Python port. Substitute `8080` for Java. Both endpoints are
 | Parameter | Meaning | Default |
 | --- | --- | --- |
 | `state` | Two-letter state code. The browser also translates the four full names to codes. | All states |
+| `specialty` | Optional part of a specialty name. `cardio` matches `Cardiology`, ignoring case and outer spaces. Directory filters before counting and paging. The License report ignores this field. | Blank or omitted: all specialties, including unlisted ones |
 | `page` | Positive whole number, starting at 1. | `1` |
 | `pageSize` | Positive whole number or `all`. | `10` |
 

@@ -1,9 +1,9 @@
 import "./home.js";
 import { endpoint, resultsFor, routeFor, stateQuery, localDay } from "./directory.mjs";
-import { $, displayLayout, message, setupSizePicker, showScope, showSummary } from "./views.js";
+import { $, displayLayout, message, setLoading, setupSizePicker, showScope, showSummary } from "./views.js";
 import { saved, showProviders, stepProfile, toggleSaved } from "./profiles.js";
 
-const scope = { view: "directory", state: "", page: 1, asOf: $("#as-of").value, standing: "" };
+const scope = { view: "directory", state: "", specialty: "", page: 1, asOf: $("#as-of").value, standing: "" };
 scope.pageSize = setupSizePicker(size => {
   scope.pageSize = size;
   scope.page = 1;
@@ -19,7 +19,12 @@ function render() {
   showSummary(scope, result, data);
   showProviders(result.items, data.asOf);
   if (result.items.length) message("");
-  else if (scope.standing) {
+  else if (scope.view === "directory" && scope.specialty.trim()) {
+    message("No providers match this specialty.", "Clear specialty", () => {
+      search(scope.state, "");
+      $("#specialty").focus();
+    });
+  } else if (scope.standing) {
     message("No licenses in this group.", "Show all licenses", () => filter(""));
   } else if (scope.state) {
     message("No providers found for this state.", "Show all states", () => search(""));
@@ -38,8 +43,7 @@ async function load() {
   request = new AbortController();
   const { signal } = request;
   displayLayout(scope.view, layout);
-  $("#results").setAttribute("aria-busy", "true");
-  $("#results").inert = true;
+  setLoading(true);
   try {
     const response = await fetch(endpoint(scope), { signal });
     if (!response.ok) {
@@ -62,15 +66,13 @@ async function load() {
     showProviders([]);
     message(error.message, "Try again", load);
   } finally {
-    if (!signal.aborted) {
-      $("#results").setAttribute("aria-busy", "false");
-      $("#results").inert = false;
-    }
+    if (!signal.aborted) setLoading(false);
   }
 }
 
-function search(value) {
+function search(value, specialty = scope.specialty) {
   scope.state = stateQuery(value);
+  scope.specialty = specialty;
   scope.page = 1;
   scope.standing = "";
   load();
@@ -80,7 +82,7 @@ function navigate() {
   const { view, state } = routeFor(location.hash);
   $("dialog[open]")?.close();
   scope.view = view;
-  search(state);
+  search(state, "");
   window.scrollTo(0, 0);
 }
 
@@ -105,6 +107,7 @@ function filter(status) {
 }
 
 $("#search").onsubmit = event => { event.preventDefault(); search($("#query").value); };
+$("#specialty").oninput = event => search(scope.state, event.target.value);
 $("#query").onsearch = () => { if (!$("#query").value && scope.state) search(""); };
 $("#as-of").onchange = () => {
   if (!$("#as-of").reportValidity()) return;
