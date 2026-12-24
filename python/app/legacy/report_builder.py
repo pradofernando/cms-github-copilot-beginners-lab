@@ -11,7 +11,7 @@ def build_report(rows, as_of=None, page=None, page_size=PAGE_SIZE):
     entries = []
     for i in range(len(rows)):
         provider = rows[i]
-        specialty = provider["specialty"].strip()
+        specialty = (provider["specialty"] or "Not listed").strip()
         description = "%s | %s" % (specialty, provider["state"])
         standing = provider["status"]
         expires_on = date.fromisoformat(provider["expiresOn"])
@@ -39,7 +39,7 @@ def build_page(rows, page, page_size):
         raise ValueError("Use a positive whole page number.")
     result = []
     i = (page - 1) * page_size
-    if i + page_size > len(rows):
+    if i >= len(rows):
         return result
     while i < len(rows) and len(result) < page_size:
         result.append(rows[i])
