@@ -57,7 +57,7 @@ export const days = [
       {
         heading: "Lab 2 · Red first",
         nudge: "Run your new test before writing any feature code.",
-        more: "It should fail because the filter doesn't exist yet. Java: test ProviderService.searchByState with a mocked ProviderRepository. Python: test providers.find_by_state. If it fails on imports or setup, fix the test first.",
+        more: "It should fail because the route ignores specialty today. Java: write it in ProviderControllerTest with MockMvc. Python: write it in test_main.py. If it fails on imports or setup, fix the test first.",
       },
       {
         heading: "Lab 2 · Green, then tidy",

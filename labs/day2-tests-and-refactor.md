@@ -9,12 +9,12 @@ Continue your Day 1 work. If you need the instructor's checkpoint, first save yo
 1. Read [ISSUE-03](../backlog/ISSUE-03-filter-by-specialty.md). List what the story promises and what still needs a decision. Discuss the open question with the instructor.
 2. Write examples using **Given / When / Then**. Include a normal search and an edge case. Use only fictional records.
 3. Choose one example and write a focused test for your track:
-   - **Java:** In [ProviderServiceTest](../java/src/test/java/gov/cms/lab/providers/ProviderServiceTest.java), test [ProviderService.searchByState](../java/src/main/java/gov/cms/lab/providers/ProviderService.java) with a mocked [ProviderRepository](../java/src/main/java/gov/cms/lab/providers/ProviderRepository.java). Call the real service, not a mock of it.
-     The browser won't show your filter yet, because the controller still uses findByState. On Day 3 you fix the search by moving it to searchByState, and your filter goes live.
-   - **Python:** In [python/tests](../python/tests/), test [providers.find_by_state](../python/app/providers.py) directly with pytest.
-     Filter in code after the query. Leave the SQL line as it is; we review it on Day 3.
+   - **Java:** Warm up with one [ProviderServiceTest](../java/src/test/java/gov/cms/lab/providers/ProviderServiceTest.java) that calls the real [ProviderService.searchByState](../java/src/main/java/gov/cms/lab/providers/ProviderService.java) with a mocked [ProviderRepository](../java/src/main/java/gov/cms/lab/providers/ProviderRepository.java) (this practices mocks). Then write the feature test in [ProviderControllerTest](../java/src/test/java/gov/cms/lab/providers/ProviderControllerTest.java) with MockMvc, because the browser calls the controller, and the controller uses `findByState`.
+   - **Python:** Warm up with a test of [providers.find_by_state](../python/app/providers.py). Then write the feature test in [tests/test_main.py](../python/tests/test_main.py) with the existing [client fixture](../python/tests/conftest.py).
+   - **Both:** Add an optional `specialty` parameter to `GET /providers`. Filter in code after the query, then count and page the filtered list. Leave the search SQL as it is; we review it on Day 3.
 4. Run the test before building the feature. Explain why it fails. If it fails for an unrelated reason, address the test setup first.
 5. Implement one agreed behavior. Rerun the test and then your track's suite. Repeat for the remaining examples.
+   - **Stretch:** add a specialty control to the Directory page. If you run out of time, the Day 3 starting point includes it.
 6. Open your coverage report. Pick a path the tests have not exercised. Explain whether another test would help a user.
 
 | Track | From the track folder | Report |
