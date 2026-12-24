@@ -133,8 +133,8 @@ On **Home**, scroll to **You're set up**. The two pictures show the top and bott
 
 ![Day 1 is selected above the handout path and schedule. Farther down, four hints are collapsed and the Shared prompt has a Copy button.](docs/images/day-panel.png)
 
-1. **Choose your day.** Open the file named under **Handout** in VS Code. For example, Day 1 uses [labs/day1-bug-hunt.md](labs/day1-bug-hunt.md). Switching tabs changes the schedule and guidance, not your Git branch.
-2. **Get a clue.** Expand **Day 1 · 4 hints**. Try a suggestion before selecting **Show more**. To ask Copilot for help, select **Copy** beside **Shared prompt**, paste it into Chat, and fill in the blanks with your observations.
+1. **Choose your day.** Open the file named under **Handout** in VS Code. Switching tabs changes the schedule and guidance, not your Git branch.
+2. For a clue during the [Day 1 bug hunt](labs/day1-bug-hunt.md), go to **Home > You're set up > Day 1** and open the hints. Each hint gives a nudge. **Show more** reveals the exact input. To ask Copilot, copy the **Shared prompt**, fill in the blanks and paste it into Chat.
 
 ### Find and save a Maryland practice
 
@@ -310,10 +310,12 @@ Fetch the course branches, then choose **one** starting point:
 git fetch upstream
 ```
 
-- **Day 2:** `git switch -c my-day2 upstream/checkpoint/day2-start`
-- **Day 3:** `git switch -c my-day3 upstream/checkpoint/day3-start`
+- **Day 2:** `git switch --no-track -c my-day2 upstream/checkpoint/day2-start`
+- **Day 3:** `git switch --no-track -c my-day3 upstream/checkpoint/day3-start`
 
 If you already created one of those local branches, use `git switch my-day2` or `git switch my-day3` instead. Restart the app and rerun your track's tests after switching. These commands do not push changes to your fork.
+
+Using a ZIP? Save your work. On the original repository page, choose the checkpoint branch, select Code > Download ZIP and open it in a separate folder.
 
 ## Troubleshooting
 

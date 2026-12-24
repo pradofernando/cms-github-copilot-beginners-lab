@@ -25,8 +25,8 @@ For "Set me up for Day 2", "Set me up for Day 3" or the equivalent catch-up requ
 2. Run `git remote`. If `upstream` is missing, run `git remote add upstream https://github.com/pradofernando/cms-github-copilot-beginners-lab`. If present, verify it points to that repository without displaying credentials. If it differs, stop and ask the instructor; never overwrite it.
 3. Run `git fetch upstream`, then `git branch --list my-day2` or `git branch --list my-day3` for the requested day.
 4. If the local branch exists, run `git switch my-day2` or `git switch my-day3` respectively. Otherwise use just the requested command:
-   - Day 2: `git switch -c my-day2 upstream/checkpoint/day2-start`
-   - Day 3: `git switch -c my-day3 upstream/checkpoint/day3-start`
+   - Day 2: `git switch --no-track -c my-day2 upstream/checkpoint/day2-start`
+   - Day 3: `git switch --no-track -c my-day3 upstream/checkpoint/day3-start`
 5. If a checkpoint is not available, stop and refer the attendee to the instructor. Do not substitute another branch.
 
 ## Prepare and run only the chosen track
