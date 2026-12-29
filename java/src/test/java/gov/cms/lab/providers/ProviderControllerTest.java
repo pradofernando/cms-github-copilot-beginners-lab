@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -22,6 +23,47 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 class ProviderControllerTest {
     @Autowired MockMvc client;
+
+    @Test
+    void matchesPartialSpecialty() throws Exception {
+        client.perform(get("/providers").param("state", "MD").param("specialty", " CaRdIo ")
+                        .param("pageSize", "all"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(1))
+                .andExpect(jsonPath("$.pageSize").value(1))
+                .andExpect(jsonPath("$.items[*].id", contains(26)));
+    }
+
+    @Test
+    void filtersBeforePaging() throws Exception {
+        client.perform(get("/providers").param("state", "PA").param("specialty", "cardio")
+                        .param("page", "2").param("pageSize", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(3))
+                .andExpect(jsonPath("$.items[*].id", contains(40)));
+    }
+
+    @Test
+    void clearingSpecialtyKeepsState() throws Exception {
+        client.perform(get("/providers").param("state", "VA").param("specialty", "cardio"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(2))
+                .andExpect(jsonPath("$.items[*].id", contains(1, 18)));
+
+        client.perform(get("/providers").param("state", "VA").param("specialty", "  ")
+                        .param("pageSize", "all"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(15))
+                .andExpect(jsonPath("$.items[*].id", hasItem(27)));
+    }
+
+    @Test
+    void returnsNoSpecialtyMatches() throws Exception {
+        client.perform(get("/providers").param("state", "MD").param("specialty", "Oncology"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(0))
+                .andExpect(jsonPath("$.items").isEmpty());
+    }
 
     @Test
     void stateSearchIgnoresCase() throws Exception {

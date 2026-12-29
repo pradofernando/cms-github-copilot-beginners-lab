@@ -1,6 +1,6 @@
 # CMS GitHub Copilot Beginners Lab
 
-**Day 2 checkpoint.** The [Day 1 work](COURSE-MAP.md#included-day-1-bug-hunt) is included (7/21 tasks). Start with [Day 2: Tests and refactoring](labs/day2-tests-and-refactor.md). The specialty filter and report refactor are still yours to do.
+**Day 3 checkpoint.** The [Day 1 fixes](COURSE-MAP.md#included-day-1-bug-hunt) and [Day 2 work](COURSE-MAP.md#included-day-2-tests-and-refactoring) are included (14/21 tasks). Start with [Day 3: Review and extend](labs/day3-review-and-extend.md). Review, customization and CSV export are still yours to do.
 
 In this three-day virtual lab, CMS developers learn to use GitHub Copilot by maintaining a **Provider Directory**.
 
@@ -261,6 +261,7 @@ The examples use the Python port. Substitute `8080` for Java. Both endpoints are
 | Parameter | Meaning | Default |
 | --- | --- | --- |
 | `state` | Two-letter state code. The browser also translates the four full names to codes. | All states |
+| `specialty` | Optional part of a specialty name. `cardio` matches `Cardiology`, ignoring case and outer spaces. Directory filters before counting and paging. The License report ignores this field. | Blank or omitted: all specialties, including unlisted ones |
 | `page` | Positive whole number, starting at 1. | `1` |
 | `pageSize` | Positive whole number or `all`. | `10` |
 

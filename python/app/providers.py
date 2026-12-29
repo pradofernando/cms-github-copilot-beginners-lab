@@ -42,9 +42,12 @@ def find_by_state(state: str) -> list[dict]:
         return [dict(row) for row in rows]
 
 
-def search(state: str, page: str | int, page_size: str | int = PAGE_SIZE) -> dict:
+def search(state: str, page: str | int, page_size: str | int = PAGE_SIZE, specialty: str = "") -> dict:
     page = page_number(page)
     providers = find_by_state(state)
+    term = specialty.strip().casefold()
+    if term:
+        providers = [row for row in providers if term in (row["specialty"] or "").casefold()]
     size = size_for(page_size, len(providers))
     return {
         "page": page,

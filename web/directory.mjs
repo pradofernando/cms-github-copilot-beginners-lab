@@ -21,7 +21,7 @@ export function stateQuery(input) {
   return match ?? input;
 }
 
-export function endpoint({ view, state, page, pageSize, asOf }) {
+export function endpoint({ view, state, specialty = "", page, pageSize, asOf }) {
   const params = new URLSearchParams({ state });
   if (view === "report") {
     params.set("asOf", asOf);
@@ -30,6 +30,8 @@ export function endpoint({ view, state, page, pageSize, asOf }) {
   if (view === "saved") {
     params.set("pageSize", "all");
   } else {
+    const term = specialty.trim();
+    if (term) params.set("specialty", term);
     params.set("page", page);
     if (pageSize) params.set("pageSize", pageSize);
   }

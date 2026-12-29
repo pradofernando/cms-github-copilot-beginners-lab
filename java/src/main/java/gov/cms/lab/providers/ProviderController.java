@@ -3,6 +3,7 @@ package gov.cms.lab.providers;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
@@ -30,9 +31,17 @@ public class ProviderController {
     @GetMapping("/providers")
     public Page search(@RequestParam(defaultValue = "") String state,
                        @RequestParam(defaultValue = "1") String page,
-                       @RequestParam(defaultValue = "") String pageSize) {
+                       @RequestParam(defaultValue = "") String pageSize,
+                       @RequestParam(defaultValue = "") String specialty) {
         int number = positive(page, "page number");
         List<Provider> providers = service.findByState(state);
+        String term = specialty.strip().toLowerCase(Locale.ROOT);
+        if (!term.isEmpty()) {
+            providers = providers.stream()
+                    .filter(provider -> provider.specialty() != null
+                            && provider.specialty().toLowerCase(Locale.ROOT).contains(term))
+                    .toList();
+        }
         int size = sizeFor(pageSize, providers.size());
         return new Page(number, size, providers.size(), reports.buildPage(providers, number, size));
     }

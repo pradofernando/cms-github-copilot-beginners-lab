@@ -18,3 +18,13 @@ Both tracks include the four repairs and their regression tests. The original wo
 | Missing providers | MD, page 2, 10 per page | No rows | The final practice appears | Walk through the page boundaries | `lastPageIncludesRemainingProviders` / `test_last_page_includes_remaining_providers` |
 
 Python also includes the direct-call page number demonstration and `test_search_accepts_a_text_page_number`. The first day added four Java and five Python cases to the original 20 tests per track.
+
+## Included: Day 2 tests and refactoring
+
+- **State lookup:** Both tracks have a direct service test in addition to the HTTP tests.
+- **Specialty search:** The feature tests initially failed because the route ignored the filter. The Directory now accepts partial names, ignores case and outer spaces, and filters before counting and paging.
+- **Examples:** Virginia with `cardio` returns two practices. `Ophthalmology` returns none; clearing the filter restores all 15. For Pennsylvania with `cardio` and two per page, the second page has only ID 40 out of three matches.
+- **Coverage:** Check both the direct lookup and the route. A passing service test alone did not exercise the browser's request.
+- **Report comparison:** The refactored builders preserve the Day 2 output. Virginia on April 3, 2026 still has 15 entries: 10 active, one expiring soon, three expired and one suspended.
+
+Continue with [Day 3](labs/day3-review-and-extend.md). The review exercises and CSV export are not completed for you.

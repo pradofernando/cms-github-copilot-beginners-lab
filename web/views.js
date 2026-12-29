@@ -14,7 +14,7 @@ const sections = {
   report: ["License report", "Check license standings and see what expires in the next 30 days."],
 };
 
-export function showScope({ view, state }) {
+export function showScope({ view, state, specialty }) {
   for (const link of all("nav a")) {
     if (link.hash === `#${view}`) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -22,6 +22,7 @@ export function showScope({ view, state }) {
   $("#home").hidden = view !== "home";
   $("#checklist").hidden = view !== "checklist";
   $(".hero").hidden = $("#results").hidden = isLabView(view);
+  $("#specialty-filter").hidden = view !== "directory";
   const [title, subtitle] = sections[view];
   document.title = `${title} | ${labName}`;
   if (isLabView(view)) return;
@@ -30,8 +31,17 @@ export function showScope({ view, state }) {
   $("#search").hidden = view === "report";
   $("#calendar").hidden = view !== "report";
   $("#query").value = state;
+  $("#specialty").value = specialty;
   for (const button of all("[data-state]")) {
     button.setAttribute("aria-pressed", button.dataset.state === state.trim().toUpperCase());
+  }
+}
+
+export function setLoading(loading) {
+  $("#results").setAttribute("aria-busy", String(loading));
+  // Keep the specialty input focused while the user refines an in-flight search.
+  for (const section of all("#results > :not(.toolbar), .paging, #layouts")) {
+    section.inert = loading;
   }
 }
 

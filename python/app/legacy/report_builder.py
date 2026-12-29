@@ -5,14 +5,14 @@ from ..license_checker import is_expired
 PAGE_SIZE = 10
 
 
-def build_report(rows, as_of=None, page=None, page_size=PAGE_SIZE):
+def build_report(
+    rows: list[dict], as_of: date | None = None, page: int | None = None, page_size: int = PAGE_SIZE
+) -> dict:
     today = as_of or date.today()
     cutoff = today + timedelta(days=30)
     entries = []
-    for i in range(len(rows)):
-        provider = rows[i]
+    for provider in rows:
         specialty = (provider["specialty"] or "Not listed").strip()
-        description = "%s | %s" % (specialty, provider["state"])
         standing = provider["status"]
         expires_on = date.fromisoformat(provider["expiresOn"])
         if standing == "ACTIVE":
@@ -22,7 +22,7 @@ def build_report(rows, as_of=None, page=None, page_size=PAGE_SIZE):
                 standing = "EXPIRING_SOON"
         entries.append({
             "provider": provider,
-            "description": description,
+            "description": f"{specialty} | {provider['state']}",
             "standing": standing,
         })
     items = entries if page is None else build_page(entries, page, page_size)
@@ -34,14 +34,8 @@ def build_report(rows, as_of=None, page=None, page_size=PAGE_SIZE):
     }
 
 
-def build_page(rows, page, page_size):
+def build_page(rows: list[dict], page: int, page_size: int) -> list[dict]:
     if page < 1 or page_size < 1:
         raise ValueError("Use a positive whole page number.")
-    result = []
-    i = (page - 1) * page_size
-    if i >= len(rows):
-        return result
-    while i < len(rows) and len(result) < page_size:
-        result.append(rows[i])
-        i += 1
-    return result
+    start = (page - 1) * page_size
+    return rows[start:start + page_size]
