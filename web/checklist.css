@@ -75,6 +75,18 @@
 }
 .task-notes h3 { color: var(--day); margin: 12px 0 3px; font-size: 14px; }
 .task-notes h3:first-child { margin-top: 0; }
+.task-open, #return-task {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px;
+  font-weight: 650; color: var(--blue); border-radius: 8px;
+}
+.task-open { margin-top: 8px; padding: 0 10px; background: var(--paper); color: var(--day); }
+.task-open svg, #return-task svg { width: 16px; height: 16px; }
+.task-open:hover, #return-task:hover { text-decoration: underline; }
+#task-context {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 2px 16px; margin-top: 18px;
+  padding: 8px 16px; border-radius: 12px; background: var(--wash); font-size: 14px;
+}
+#task-context:not([hidden]) + .hero { margin-top: 12px; }
 .task-notes .copy-row { background: var(--paper); padding: 10px; }
 .task-notes .copy-row code { flex-basis: 100%; font: inherit; }
 .task-notes .copy-row .copy { background: var(--wash); }

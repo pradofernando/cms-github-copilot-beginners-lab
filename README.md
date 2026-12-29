@@ -10,7 +10,7 @@ The class meets **9:00 AM-12:00 PM Eastern Time** each day. Choose **Java** or *
 > **Synthetic data only. Your fork is public: never add real data.**
 > Do not put real provider records, NPIs, patient or member information, PII, PHI, credentials, or internal system details in code, prompts, screenshots, logs, issues, or pull requests.
 
-**[Start here in 5 minutes](#start-here-in-5-minutes)** | [Course map](COURSE-MAP.md) | [Lab handouts](labs/) | [Java](#java-track) | [Python](#python-track) | [Walkthrough](#try-the-directory)
+**[Start here in 5 minutes](#start-here-in-5-minutes)** | [Choose a branch](#choose-your-starting-branch) | [Course map](COURSE-MAP.md) | [Lab handouts](labs/) | [Java](#java-track) | [Python](#python-track) | [Walkthrough](#try-the-directory)
 
 **Reference:** [Purpose](#what-is-this-app-for) | [How it works](#how-the-pieces-fit-together) | [API](#api-reference) | [Tests](#build-and-test) | [Troubleshooting](#troubleshooting)
 
@@ -34,7 +34,19 @@ For example, try changing the number of results on a page. The list changes, but
 | [2: Test and change](labs/day2-tests-and-refactor.md) | Turn a story into examples, write tests first, and plan a refactor that preserves behavior. | [Specialty-filter story](backlog/ISSUE-03-filter-by-specialty.md), track tests, and the report builder. |
 | [3: Review and extend](labs/day3-review-and-extend.md) | Review code critically, practice secure coding, and use instructions, agents, and skills. | The [CSV export story](backlog/ISSUE-05-export-csv.md) and your proposed changes. |
 
-**Start Day 1 on `main`.** The starter tests should pass, but the four symptoms in the bug hunt are still there for you to investigate. The specialty filter and CSV export are later exercises, not features of the starter. If you already see a **Specialty** box on your first visit, check your starting branch with the instructor.
+### Choose your starting branch
+
+**Start Day 1 on `main`.** If you're on track, keep working on your own branch on Days 2 and 3. You don't need to switch each morning. Use a checkpoint if you're joining late or need to catch up. Its name tells you which day to **start**, not which day is finished.
+
+| Course branch | What you do next | Already included in both tracks | Initial checklist |
+| --- | --- | --- | --- |
+| [`main`](https://github.com/pradofernando/cms-github-copilot-beginners-lab/tree/main) | Day 1: investigate the four reported bugs. | No exercises completed. The starter tests pass with the bugs still present. | 0 of 21 (0%) |
+| [`checkpoint/day2-start`](https://github.com/pradofernando/cms-github-copilot-beginners-lab/tree/checkpoint/day2-start) | Day 2: test and build the specialty filter, then refactor the report. | Day 1 fixes and regression tests. | 7 of 21 (33%) |
+| [`checkpoint/day3-start`](https://github.com/pradofernando/cms-github-copilot-beginners-lab/tree/checkpoint/day3-start) | Day 3: review the code, customize Copilot and build the CSV export. | All Day 1 work plus Day 2's specialty filter, tests and report refactor. | 14 of 21 (67%) |
+
+The links show the code on GitHub. A fork with only `main` is normal. To start from a checkpoint, [follow the catch-up steps](#fell-behind) to create `my-day2` or `my-day3` from the original course repository. Don't merge a checkpoint into `main`.
+
+If you already see a **Specialty** box on your first Day 1 visit, check your starting branch with the instructor.
 
 ## Start here in 5 minutes
 
@@ -162,15 +174,10 @@ Select **Quick guide** in the lower-right corner of Home, Directory, License rep
 
 ### Track your progress
 
-Open **Checklist** in the navigation bar or **Lab checklist** on Home. Each starting point opens on its own day. Earlier days marked **Included** are already checked because the checkpoint supplies that work. Verify the remaining tasks before checking them yourself.
-
-| Starting branch | Work already included | Initial progress | First task |
-| --- | --- | --- | --- |
-| `main` | None. Start with the original bug hunt. | 0 of 21 (0%) | Day 1 |
-| `checkpoint/day2-start` | Day 1 fixes and regression tests | 7 of 21 (33%) | Day 2 |
-| `checkpoint/day3-start` | Days 1 and 2, including the specialty filter and report refactor | 14 of 21 (67%) | Day 3 |
+Open **Checklist** in the navigation bar or **Lab checklist** on Home. Your [starting branch](#choose-your-starting-branch) determines your initial progress, not the calendar date. Earlier days marked **Included** are already checked because the checkpoint supplies that work. Verify the remaining tasks before checking them yourself.
 
 - Open **Details** under any task, including an **Included** task, to see **What to do**, **Done when** and a **Copilot hint**. Copy the hint into Copilot Chat in VS Code. Opening or closing the details never changes your score.
+- When a task has **Open Directory** or **Open License report**, follow that link to try the exercise. Select **Return to this task** above the page to come back to the same expanded instructions. The checkbox stays as you left it.
 - **Next up** opens the first unchecked task and focuses its checkbox. Check it after verifying your work, or uncheck it to revisit it.
 - **Share progress** separates included work from your own checkmarks and shows your next step. Copy the summary if you want to share it. Nothing is submitted automatically.
 - Your marks and selected Home tab are saved separately for each starting point in this browser on this host and port. Switching Home tabs does not change your starting point or give you credit.
@@ -182,7 +189,7 @@ On **Home**, scroll to **You're set up**. The two pictures show the top and bott
 
 ![Day 1 is selected above the handout path and schedule. Farther down, four hints are collapsed and the Shared prompt has a Copy button.](docs/images/day-panel.png)
 
-1. **Choose your day.** Open the file named under **Handout** in VS Code. Switching tabs changes the schedule and guidance, not your Git branch.
+1. **Choose your day.** **Starting point** identifies the code you started with. **Viewing** shows the selected day's hints. For example, you can view Day 3 hints on the Day 1 starter without switching branches. Open the file named under **Handout** in VS Code.
 2. For a clue during the [Day 1 bug hunt](labs/day1-bug-hunt.md), go to **Home > You're set up > Day 1** and open the hints. Each hint gives a nudge. **Show more** reveals the exact input. To ask Copilot, copy the **Shared prompt**, fill in the blanks and paste it into Chat.
 
 ### Find and save a Maryland practice
@@ -203,7 +210,7 @@ The standing filters are on **License report**, not Directory. Select **MD** the
 
 ![Maryland report: 1 marks the March 15, 2026 date, 2 marks Expiring soon, and 3 marks Quartz Quay Care's April 14 expiration date.](docs/images/license-report.png)
 
-1. **Check the As of date.** Use **March 15, 2026**, the lab's starting date. The 30-day window ends April 14. **Today** switches to the current date on your device.
+1. **Check the As of date.** Use **March 15, 2026**, the lab's starting date. The 30-day window ends April 14. To try another date, type it directly or open the calendar, type a year, then choose a month and day. Browsing doesn't change the report until you pick a day. **Today** uses your device's date. **Lab date** restores March 15, 2026.
 2. **Select Expiring soon.** The list narrows to one practice. **All licenses** still shows 11 because the group counts cover all Maryland results.
 3. **Check the expiration date.** Quartz Quay Care expires **April 14, 2026**. Open its row to compare the two status labels. Close the panel and select **All licenses** to clear the filter.
 
@@ -225,6 +232,7 @@ The report is a calculation over one fictional dataset, not a historical audit t
 | `/` | Focus state search in Directory or Saved. |
 | Left / Right arrow | Change pages, move between providers in an open panel, or switch days when a day tab has focus. |
 | Home / End | With a day tab focused, jump to Day 1 or Day 3. |
+| Calendar | With a day focused, use the arrows to move by day or week, Page Up / Down for months, or Shift + Page Up / Down for years. Enter selects the day. Esc cancels. |
 | `S` | Save or unsave the open provider. |
 | `D` | Switch light and dark modes outside dialogs, form fields, and day tabs. |
 | `G` | Show or hide the current page's quick guide outside dialogs and form fields. |
@@ -381,7 +389,8 @@ Using a ZIP? Save your work. On the original repository page, choose the checkpo
 | Maven cannot download its distribution or dependencies | Check network access and your approved proxy or package mirror settings. Do not disable certificate checks or paste credentials into the repository. |
 | Python cannot import `app` or `fastapi` | Run from `python`. Use the same virtual environment executable for installation, tests, and Uvicorn. |
 | The port is already in use | Stop your previous instance with **Ctrl+C**, or run Uvicorn with `--port 8001` or the Java JAR with `--server.port=8081`. Open the matching URL. |
-| The interface loads but no data appears | Open `/providers` on the same host and port. Confirm the server is running, then clear the state selection and retry. |
+| License report returns HTTP 500 | The server responded, but the report failed. Record the original error, state and date. Compare with MD on the same date for the bug hunt. |
+| The browser cannot reach the lab server | Check the terminal and the local URL. If the server stopped, ask **Lab Setup** to `Restart my app`, then choose **Try again**. |
 | Changes are not visible | Restart the server. Rebuild the Java package if running from a JAR, then hard refresh the browser with **Ctrl+Shift+R** (**Cmd+Shift+R** on macOS). |
 | Preferences disappear | Use the same browser, host, and port. Private browsing or blocked site storage can prevent preferences from surviving a reload. |
 

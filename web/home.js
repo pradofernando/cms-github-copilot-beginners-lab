@@ -101,6 +101,11 @@ $("#home").innerHTML = `
       <h2 id="setup-title"><svg aria-hidden="true"><use href="icons.svg#terminal"/></svg>
         <span>You're set up <small>&middot; ${trackLabel(location.port)}</small></span>
       </h2>
+      <div class="day-context" role="status">
+        <span>Starting point <strong>Day ${startDay} ${startDay === 1 ? "starter" : "checkpoint"}</strong></span>
+        <span>Viewing <strong id="viewing-hints"></strong></span>
+      </div>
+      <p class="day-note">Switching tabs changes the hints, not your code or Git branch.</p>
       <div role="tablist" aria-label="Lab day">
         ${days.map(({ number, title }) => `
           <button type="button" role="tab" id="setup-tab-${number}" value="${number}"
@@ -132,6 +137,7 @@ const dayKey = `${startKey}.setupDay`;
 const tabs = [...all('.setup [role="tab"]')];
 
 function selectTab(selected) {
+  $("#viewing-hints").textContent = `Day ${selected.value} hints`;
   for (const tab of tabs) {
     const active = tab === selected;
     tab.setAttribute("aria-selected", active);

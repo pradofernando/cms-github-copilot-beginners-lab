@@ -101,9 +101,11 @@ export function showSummary({ view, state, page, standing }, result, data) {
   }
 }
 
-export function message(text, action, handler) {
+export function message(text, action, handler, advice = "") {
   $("#message").hidden = !text;
   $("#filter-help").hidden = true;
+  $("#request-advice").textContent = advice;
+  $("#request-advice").hidden = !advice;
   $("#message p").textContent = text;
   const button = $("#message .primary");
   button.hidden = !action;
