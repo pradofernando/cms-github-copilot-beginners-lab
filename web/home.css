@@ -6,7 +6,7 @@
 .campus .landscape { width: 70%; right: -7%; mask-image: linear-gradient(90deg, transparent 5%, black 30%); }
 .campus img { position: absolute; bottom: 0; right: 15%; width: 39%; height: auto; }
 .welcome-copy { padding: clamp(28px, 3.1vw, 44px) 0 clamp(32px, 3.2vw, 46px) clamp(26px, 3.3vw, 46px); width: 49%; }
-.schedule, .schedule span, .welcome-actions, #tour-start, .destination-link, .setup h2, .setup .copy {
+.schedule, .schedule span, .welcome-actions, #tour-start, .destination-link, .setup h2, .copy-row .copy {
   display: flex; align-items: center;
 }
 .schedule { color: var(--blue); font-size: 14px; font-weight: 650; gap: 14px; }
@@ -93,18 +93,18 @@
 .agenda { list-style: none; margin: 8px 0 16px; padding: 0 0 15px; border-bottom: 1px solid var(--line); }
 .agenda li { display: grid; grid-template-columns: 6em 1fr; gap: 10px; margin-top: 6px; }
 .setup .agenda strong { color: var(--blue); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.setup .copy-row {
+.copy-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px;
   background: var(--soft); padding: 7px 8px 7px 12px; border-radius: 11px;
 }
 .copy-row code { flex: 1 1 11em; min-width: 0; user-select: text; }
 .setup h3 + .copy-row code { flex-basis: 100%; padding: 5px 4px 0 0; font: inherit; }
-.setup .copy { gap: 6px; padding: 6px 9px; margin-left: auto; background: var(--paper); border-radius: 7px; }
-.setup .copy svg { width: 16px; height: 16px; }
-.setup .copy, .hint button { color: var(--blue); font-weight: 650; }
-.setup .copy:hover, .hint button:hover { text-decoration: underline; }
-.setup .copy[data-feedback] svg { display: none; }
-.setup .copy[data-feedback="copied"] { background: var(--wash); color: var(--blue); }
+.copy-row .copy { gap: 6px; padding: 6px 9px; margin-left: auto; background: var(--paper); border-radius: 7px; }
+.copy-row .copy svg { width: 16px; height: 16px; }
+.copy-row .copy, .hint button { color: var(--blue); font-weight: 650; }
+.copy-row .copy:hover, .hint button:hover { text-decoration: underline; }
+.copy-row .copy[data-feedback] svg { display: none; }
+.copy-row .copy[data-feedback="copied"] { background: var(--wash); color: var(--blue); }
 .setup .copy-row + p { margin-top: 16px; }
 .setup .hints { margin-top: 18px; border-bottom: 1px solid var(--line); }
 .setup .hints summary { font-size: 16px; padding: 13px 0; }

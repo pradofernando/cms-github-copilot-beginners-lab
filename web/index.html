@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="directory.css">
   <link rel="stylesheet" href="panels.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="guide.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -33,6 +34,38 @@
       <button id="help" class="icon" aria-label="Help and keyboard shortcuts" title="Keyboard shortcuts (?)"><svg><use href="icons.svg#help"/></svg></button>
     </div>
   </header>
+  <aside id="quick-guide" aria-label="Quick guide">
+    <button id="quick-start" aria-controls="quick-panel" aria-expanded="false" aria-keyshortcuts="G">
+      <svg aria-hidden="true"><use href="icons.svg#compass"/></svg>Quick guide
+    </button>
+    <div id="quick-panel" hidden>
+      <div class="quick-bar">
+        <svg aria-hidden="true"><use href="icons.svg#compass"/></svg>
+        <span id="quick-page"></span>
+        <button id="quick-hide" aria-label="Hide quick guide" title="Hide guide (Esc)">Hide <svg aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+      </div>
+      <progress id="quick-progress" aria-label="Guide progress"></progress>
+      <div class="quick-body">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="quick-title" tabindex="-1"></h2>
+          <p id="quick-why"></p>
+          <p class="quick-try"><strong>Try it:</strong> <span></span>
+            <button id="quick-find"><svg aria-hidden="true"><use href="icons.svg#pin"/></svg><span></span></button>
+          </p>
+        </div>
+        <details id="quick-hint">
+          <summary><svg aria-hidden="true"><use href="icons.svg#terminal"/></svg>Copilot hint<svg aria-hidden="true"><use href="icons.svg#right"/></svg></summary>
+          <p>Copy this into Copilot Chat in VS Code. Use fictional data only.</p>
+          <div id="quick-prompt"></div>
+        </details>
+      </div>
+      <div class="quick-actions">
+        <button id="quick-back"><svg aria-hidden="true"><use href="icons.svg#left"/></svg>Back</button>
+        <span id="quick-count"></span>
+        <button id="quick-next" class="primary"><span></span><svg aria-hidden="true"><use href="icons.svg#right"/></svg></button>
+      </div>
+    </div>
+  </aside>
   <main class="wrap">
     <div id="home" hidden></div>
     <section class="hero" aria-labelledby="title" hidden>
@@ -92,7 +125,10 @@
         </div>
       </div>
       <div id="standings" role="group" aria-label="Filter by license standing" hidden></div>
-      <div id="message" role="status" hidden><p></p><button class="primary"></button></div>
+      <div id="message" role="status" hidden>
+        <p></p><button class="primary"></button>
+        <button id="filter-help" aria-controls="quick-panel" hidden>Where are the license filters?</button>
+      </div>
       <div id="cards"></div>
       <div id="pages" role="navigation" aria-label="Pages"></div>
     </section>
@@ -149,6 +185,7 @@
       <div><dt>Change page or provider</dt><dd><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dd></div>
       <div><dt>Save or unsave open provider</dt><dd><kbd>S</kbd></dd></div>
       <div><dt>Switch day and night modes</dt><dd><kbd>D</kbd></dd></div>
+      <div><dt>Toggle this page's quick guide</dt><dd><kbd>G</kbd></dd></div>
       <div><dt>Show help</dt><dd><kbd>?</kbd></dd></div>
       <div><dt>Close a panel</dt><dd><kbd>Esc</kbd></dd></div>
     </dl>

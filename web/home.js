@@ -1,19 +1,5 @@
-import { $, all, announce } from "./views.js";
+import { $, all, announce, copyRow, enableCopy, escapeHtml } from "./views.js";
 import { days, trackLabel } from "./setup.mjs";
-
-function escapeHtml(text) {
-  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-}
-
-function copyRow(text, label) {
-  return `<div class="copy-row">
-    <code>${escapeHtml(text)}</code>
-    <button type="button" class="copy" aria-label="Copy ${escapeHtml(label)}">
-      <svg aria-hidden="true"><use href="icons.svg#copy"/></svg><span>Copy</span>
-    </button>
-  </div>`;
-}
 
 function dayPanel({ number, handout, today, setupMessage, hints, sharedPrompt }) {
   return `<div role="tabpanel" id="setup-panel-${number}" aria-labelledby="setup-tab-${number}" hidden>
@@ -137,14 +123,7 @@ $("#home").innerHTML = `
   </dialog>
 `;
 
-const tour = $("#tour");
-$("#tour-start").onclick = () => tour.showModal();
-tour.onkeydown = event => {
-  if (event.key === "Escape") {
-    event.preventDefault();
-    tour.close();
-  }
-};
+$("#tour-start").onclick = () => $("#tour").showModal();
 const dayKey = `${document.documentElement.dataset.lab}.setupDay`;
 const tabs = [...all('.setup [role="tab"]')];
 
@@ -199,29 +178,4 @@ for (const button of all(".hint button")) {
   };
 }
 
-for (const button of all(".setup .copy")) {
-  const text = button.previousElementSibling;
-  const label = button.querySelector("span");
-  let reset;
-  button.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(text.textContent);
-    } catch (error) {
-      clearTimeout(reset);
-      console.error("Could not copy the prompt", error);
-      button.dataset.feedback = "manual";
-      label.textContent = "Select and copy";
-      window.getSelection()?.selectAllChildren(text);
-      announce("Clipboard unavailable. Select and copy the text.");
-      return;
-    }
-    clearTimeout(reset);
-    button.dataset.feedback = "copied";
-    label.textContent = "✓ Copied";
-    announce("Copied to clipboard.");
-    reset = setTimeout(() => {
-      delete button.dataset.feedback;
-      label.textContent = "Copy";
-    }, 2000);
-  };
-}
+all(".setup .copy").forEach(enableCopy);

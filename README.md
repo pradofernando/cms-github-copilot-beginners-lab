@@ -61,7 +61,9 @@ The backlog files are **requests for future work**, not features you need to fin
 
 ![Open the parent lab folder in VS Code and choose Lab Setup in Chat. Java 21 uses port 8080 and Python 3.11 or newer uses port 8000.](docs/images/lab-setup.svg)
 
-**Once the server starts**, leave its terminal open. Open [Java on port 8080](http://127.0.0.1:8080/) or [Python on port 8000](http://127.0.0.1:8000/). If you see the Home page pictured above, skip to [Try the directory](#try-the-directory). You don't need to start a second server.
+**Once the server starts**, leave its terminal open. Open [Java on port 8080](http://127.0.0.1:8080/) or [Python on port 8000](http://127.0.0.1:8000/). If you see the Home page pictured above, you're ready. You don't need to start a second server.
+
+**Next:** [Try the directory](#try-the-directory) | [Test your fork before Day 3](#test-your-fork-before-day-3)
 
 **No Lab Setup in Chat?** Follow the manual [Java](#java-track) or [Python](#python-track) instructions below. The first run needs internet access to download dependencies. After that, the app uses the local API, local artwork, and an in-memory database. No separate database server, cloud subscription, API key, or front-end build is required.
 
@@ -146,7 +148,15 @@ Open [the Python directory](http://127.0.0.1:8000/). Leave Uvicorn running and p
 
 ## Try the directory
 
-Open the local URL for your track, **not** the HTML file directly. Choose **Quick tour** for a guided first search, or follow the steps below. The purple numbers in the screenshots match the steps under each image. They aren't buttons in the app.
+Open the local URL for your track, **not** the HTML file directly. Choose **Quick tour** on Home for a guided first search. The purple numbers in the screenshots match the steps under each image. They aren't buttons in the app.
+
+### Get help on the current page
+
+Select **Quick guide** in the lower-right corner of Home, Directory, License report or Saved. Each step explains why a control matters and gives you something to try.
+
+- Choose **Show me** to find and focus the control. Use **Back** and **Next** to move through the steps.
+- Expand **Copilot hint** and select **Copy**. Paste the prompt into Copilot Chat in VS Code. Nothing is sent automatically. Use only fictional data.
+- Choose **Hide** or press **Esc** to put the guide away. Reopen it to resume on the same page. **Done** resets the guide. Switching pages closes it.
 
 ### Find today's handout and hints
 
@@ -171,7 +181,7 @@ On **Home**, choose **Open directory**. A fresh browser starts with **43** ficti
 
 ### Reading the license report
 
-Open **License report** and select **MD** there, even if you already chose Maryland in Directory. The example below uses dark mode.
+The standing filters are on **License report**, not Directory. Select **MD** there, even if you already chose Maryland in Directory. If **All states** shows an error, select **Where are the license filters?** or open **Quick guide**. Choose **Try MD example** to load Maryland on March 15, 2026 and highlight **Expiring soon**. The example below uses dark mode.
 
 ![Maryland report: 1 marks the March 15, 2026 date, 2 marks Expiring soon, and 3 marks Quartz Quay Care's April 14 expiration date.](docs/images/license-report.png)
 
@@ -199,8 +209,9 @@ The report is a calculation over one fictional dataset, not a historical audit t
 | Home / End | With a day tab focused, jump to Day 1 or Day 3. |
 | `S` | Save or unsave the open provider. |
 | `D` | Switch light and dark modes outside dialogs, form fields, and day tabs. |
+| `G` | Show or hide the current page's quick guide outside dialogs and form fields. |
 | `?` | Open keyboard help. |
-| `Esc` | Close a dialog. |
+| `Esc` | Close the open dialog, or hide the quick guide if no dialog is open. |
 
 Use the sun/moon switch in the header to change themes. The browser starts with your system preference and remembers your chosen theme, day tab, page size, and bookmarked provider IDs locally. Different browsers, hostnames, and ports have separate storage, so the two tracks can have different shortlists. Clearing site data removes those preferences. Restarting the API does not.
 
@@ -289,6 +300,8 @@ You can also run the Python tests from the repository root with `.\python\.venv\
 **Day 2 coverage:** Java's `test` phase generates `java/target/site/jacoco/index.html`. From `python/`, run `.\.venv\Scripts\python.exe -m pytest --cov=app --cov-report=html` (or `.venv/bin/python -m pytest --cov=app --cov-report=html` on macOS/Linux). Open `python/htmlcov/index.html` in a browser. Both reports stay local.
 
 The optional [shared UI tests](tests/directory.test.mjs) use Node.js 22 or newer and its built-in test runner. There is no `npm install` step. Node.js is not required to open the app or run either track's tests.
+
+To check the [quick guides](tests/guide.test.mjs) alongside the directory, run `node --test .\tests\directory.test.mjs .\tests\guide.test.mjs` from the repository root.
 
 To create and run a standalone Java package from `java`:
 
