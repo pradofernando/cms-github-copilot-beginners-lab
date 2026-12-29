@@ -170,7 +170,8 @@ Open **Checklist** in the navigation bar or **Lab checklist** on Home. Each star
 | `checkpoint/day2-start` | Day 1 fixes and regression tests | 7 of 21 (33%) | Day 2 |
 | `checkpoint/day3-start` | Days 1 and 2, including the specialty filter and report refactor | 14 of 21 (67%) | Day 3 |
 
-- **Next up** takes you to the first unchecked task. Uncheck any item to revisit it.
+- Open **Details** under any task, including an **Included** task, to see **What to do**, **Done when** and a **Copilot hint**. Copy the hint into Copilot Chat in VS Code. Opening or closing the details never changes your score.
+- **Next up** opens the first unchecked task and focuses its checkbox. Check it after verifying your work, or uncheck it to revisit it.
 - **Share progress** separates included work from your own checkmarks and shows your next step. Copy the summary if you want to share it. Nothing is submitted automatically.
 - Your marks and selected Home tab are saved separately for each starting point in this browser on this host and port. Switching Home tabs does not change your starting point or give you credit.
 - **Reset checklist** clears only your own checkmarks after confirmation. Included tasks stay checked. It does not undo code changes or switch branches.

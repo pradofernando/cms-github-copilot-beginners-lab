@@ -21,14 +21,30 @@ $("#check-days").innerHTML = checklistDays.map(day => `
     <h2 id="check-title-${day.number}">${escapeHtml(day.title)}</h2>
     <progress id="check-bar-${day.number}" aria-label="Day ${day.number} progress" max="${day.tasks.length}"></progress>
     ${day.tasks.map(task => `
-      <label>
-        <input type="checkbox" id="task-${task.id}" value="${task.id}" ${day.number < startDay ? "disabled" : ""}>
-        <span>${escapeHtml(task.label)}</span>
-      </label>`).join("")}
+      <div class="check-task">
+        <label>
+          <input type="checkbox" id="task-${task.id}" value="${task.id}" ${day.number < startDay ? "disabled" : ""}>
+          <span>${escapeHtml(task.label)}</span>
+        </label>
+        <details>
+          <summary aria-label="Details: ${escapeHtml(task.label)}">
+            <svg aria-hidden="true"><use href="icons.svg#right"/></svg>Details
+          </summary>
+          <div class="task-notes">
+            <h3>What to do</h3>
+            <p>${escapeHtml(task.tryIt)}</p>
+            <h3>Done when</h3>
+            <p>${escapeHtml(task.doneWhen)}</p>
+            <h3>Copilot hint</h3>
+            ${copyRow(task.prompt, `Copilot hint: ${task.label}`)}
+          </div>
+        </details>
+      </div>`).join("")}
     <code>${escapeHtml(day.handout)}</code>
   </section>`).join("");
 
 const boxes = all("#check-days input");
+all("#check-days .copy").forEach(enableCopy);
 
 function render() {
   const { groups, provided, count, total, percent, next: task } = progressFor(checked, startDay);
@@ -90,8 +106,9 @@ for (const box of boxes) {
 
 next.onclick = () => {
   const task = $("#check-days input:not(:checked)");
+  task.closest(".check-task").querySelector("details").open = true;
   task.focus({ preventScroll: true });
-  task.scrollIntoView({ block: "center" });
+  task.scrollIntoView({ block: "start" });
 };
 $("#share-progress").onclick = () => {
   renderSummary();
