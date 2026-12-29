@@ -84,6 +84,18 @@ test("the share preview uses only course labels, completed work and the first re
   assert.ok(!text.includes("not-a-course-task"));
 });
 
+test("every task has guidance, but sharing a completed checklist sends only the short labels", () => {
+  const progress = progressFor(new Set(tasks.map(task => task.id)), 3);
+  const summary = progressSummary(progress, "Python track");
+  for (const task of tasks) {
+    assert.ok(summary.includes(task.label));
+    for (const detail of [task.tryIt, task.doneWhen, task.prompt]) {
+      assert.ok(detail?.trim(), `Missing guidance for ${task.id}`);
+      assert.ok(!summary.includes(detail), `Unexpected detail in summary for ${task.id}`);
+    }
+  }
+});
+
 test("malformed storage cannot silently award credit", () => {
   assert.throws(() => readProgress("["), SyntaxError);
   assert.throws(() => readProgress('{"baseline":true}'), TypeError);

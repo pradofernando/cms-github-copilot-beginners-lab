@@ -47,16 +47,37 @@
 .check-day progress::-webkit-progress-bar { background: var(--soft); }
 .check-day progress::-webkit-progress-value { background: var(--day); }
 .check-day progress::-moz-progress-bar { background: var(--day); }
+.check-task { border-bottom: 1px solid var(--line); padding-bottom: 4px; }
 .check-day label {
-  display: flex; align-items: flex-start; gap: 10px; padding: 11px 4px;
-  cursor: pointer; border-bottom: 1px solid var(--line); line-height: 1.4;
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 4px 4px;
+  cursor: pointer; line-height: 1.4;
 }
 .check-day label:has(:enabled):hover, .check-day label:focus-within { background: var(--soft); }
-.check-day input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; cursor: pointer; accent-color: var(--day); }
+.check-day input {
+  flex: none; width: 18px; height: 18px; margin: 2px 0 0; cursor: pointer;
+  accent-color: var(--day); scroll-margin-top: 24px;
+}
 .check-day label:has(:disabled), .check-day input:disabled { cursor: default; }
 .check-day input:disabled { opacity: 1; }
 .check-day input:checked + span { color: var(--muted); text-decoration: line-through; }
-.check-day code { color: var(--muted); font-size: 12px; margin-top: auto; padding-top: 16px; overflow-wrap: anywhere; }
+.check-day > code { color: var(--muted); font-size: 12px; margin-top: auto; padding-top: 16px; overflow-wrap: anywhere; }
+.check-task summary {
+  display: flex; align-items: center; gap: 4px; margin-left: 28px; min-height: 32px;
+  color: var(--day); font-size: 14px; font-weight: 650; cursor: pointer; list-style: none;
+}
+.check-task summary::-webkit-details-marker { display: none; }
+.check-task summary:hover { text-decoration: underline; }
+.check-task summary svg { width: 16px; height: 16px; }
+.check-task details[open] summary svg { transform: rotate(90deg); }
+.task-notes {
+  margin: 4px 0 10px; padding: 14px; border-radius: 12px; font-size: 14px; overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--day) 7%, var(--paper));
+}
+.task-notes h3 { color: var(--day); margin: 12px 0 3px; font-size: 14px; }
+.task-notes h3:first-child { margin-top: 0; }
+.task-notes .copy-row { background: var(--paper); padding: 10px; }
+.task-notes .copy-row code { flex-basis: 100%; font: inherit; }
+.task-notes .copy-row .copy { background: var(--wash); }
 :is(#progress-summary, #progress-reset) h2 { margin-right: 32px; }
 :is(#progress-summary, #progress-reset) p { color: var(--muted); margin: 12px 0 16px; }
 #progress-reset .actions { justify-content: space-between; }
