@@ -18,8 +18,8 @@ async def invalid_query(request: Request, error: InvalidQuery) -> JSONResponse:
 
 
 @app.get("/providers")
-def providers(state: str = "", page: str = "", pageSize: str = "") -> dict:
-    return search(state, page_number(page or 1), pageSize)
+def providers(state: str = "", page: str = "", pageSize: str = "", specialty: str = "") -> dict:
+    return search(state, page or 1, pageSize, specialty)
 
 
 @app.get("/providers/report")

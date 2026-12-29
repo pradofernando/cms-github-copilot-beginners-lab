@@ -5,12 +5,15 @@ h2 { font-size: 24px; line-height: 1.25; letter-spacing: -.035em; font-weight: 7
 #total { background: var(--wash); color: var(--blue); padding: 2px 10px; font-weight: 700; border-radius: 20px; font-size: 14px; }
 #total:empty, #pages:empty, #period:empty { display: none; }
 #period { color: var(--muted); font-size: 14px; }
-.paging, .paging label { display: flex; align-items: center; gap: 8px; }
-.paging { margin-left: auto; color: var(--muted); font-size: 14px; gap: 18px; }
-#page-size {
-  field-sizing: content; min-width: 65px; padding: 0 8px; height: 36px; font-weight: 600; cursor: pointer;
+#specialty-filter, .paging, .paging label { display: flex; align-items: center; gap: 8px; }
+#specialty-filter, .paging { color: var(--muted); font-size: 14px; }
+#specialty-filter { width: 246px; margin-left: 12px; }
+.paging { margin-left: auto; gap: 18px; }
+#specialty, #page-size {
+  padding: 0 8px; height: 36px;
   color: var(--ink); background-color: var(--paper); border: 1px solid var(--line); border-radius: 9px;
 }
+#page-size { field-sizing: content; min-width: 65px; font-weight: 600; cursor: pointer; }
 #stepper { gap: 6px; }
 #position { margin-right: 7px; font-variant-numeric: tabular-nums; }
 #stepper .icon, .actions .icon { background: var(--paper); border: 1px solid var(--line); }
@@ -106,6 +109,7 @@ article:has(.open:hover), article:focus-within {
 #cards.report .meta { display: block; }
 
 @media (max-width: 1060px) {
+  #specialty-filter { order: 3; width: 100%; margin-left: 0; }
   #cards { gap: 14px; }
   .grid .open { --pad: 18px; }
   .meta { gap: 8px; font-size: 13px; }

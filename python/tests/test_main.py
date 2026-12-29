@@ -4,6 +4,47 @@ from httpx import AsyncClient
 pytestmark = pytest.mark.anyio
 
 
+async def test_matches_partial_specialty(client: AsyncClient) -> None:
+    params = {"state": "MD", "specialty": " CaRdIo ", "pageSize": "all"}
+    response = await client.get("/providers", params=params)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total"] == data["pageSize"] == 1
+    assert [row["id"] for row in data["items"]] == [26]
+
+
+async def test_filters_before_paging(client: AsyncClient) -> None:
+    params = {"state": "PA", "specialty": "cardio", "page": 2, "pageSize": 2}
+    response = await client.get("/providers", params=params)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total"] == 3
+    assert [row["id"] for row in data["items"]] == [40]
+
+
+async def test_clearing_specialty_keeps_state(client: AsyncClient) -> None:
+    response = await client.get("/providers", params={"state": "VA", "specialty": "cardio"})
+    assert response.status_code == 200
+    filtered = response.json()
+    assert filtered["total"] == 2
+    assert [row["id"] for row in filtered["items"]] == [1, 18]
+
+    params = {"state": "VA", "specialty": "  ", "pageSize": "all"}
+    response = await client.get("/providers", params=params)
+    assert response.status_code == 200
+    cleared = response.json()
+    assert cleared["total"] == 15
+    assert 27 in [row["id"] for row in cleared["items"]]
+
+
+async def test_returns_no_specialty_matches(client: AsyncClient) -> None:
+    response = await client.get("/providers", params={"state": "MD", "specialty": "Oncology"})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total"] == 0
+    assert data["items"] == []
+
+
 async def test_state_search_ignores_case(client: AsyncClient) -> None:
     for state in ("va", "VA", " vA "):
         response = await client.get("/providers", params={"state": state, "pageSize": 10})
