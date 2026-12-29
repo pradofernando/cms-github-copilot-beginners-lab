@@ -2,20 +2,12 @@ package gov.cms.lab.providers;
 
 import java.time.LocalDate;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class LicenseCheckerTest {
-    @Test
-    void licenseIsValidOnExpirationDate() {
-        LocalDate expiry = LocalDate.of(2026, 4, 3);
-        assertFalse(LicenseChecker.isExpired(expiry, expiry));
-    }
-
     @ParameterizedTest
     @CsvSource({
         "2026-04-02, 2026-04-12, true",

@@ -29,7 +29,6 @@ def find_by_state(state: str) -> list[dict]:
     state = state.strip()
     if state and not re.fullmatch(r"[a-zA-Z]{2}", state):
         raise InvalidQuery("Use a two-letter state code.")
-    state = state.upper()
     sql = f"SELECT * FROM providers WHERE state = '{state}'" if state else "SELECT * FROM providers"
     with closing(sqlite3.connect(":memory:")) as db:
         db.row_factory = sqlite3.Row
@@ -42,12 +41,8 @@ def find_by_state(state: str) -> list[dict]:
         return [dict(row) for row in rows]
 
 
-def search(state: str, page: str | int, page_size: str | int = PAGE_SIZE, specialty: str = "") -> dict:
-    page = page_number(page)
+def search(state: str, page: str | int, page_size: str | int = PAGE_SIZE) -> dict:
     providers = find_by_state(state)
-    term = specialty.strip().casefold()
-    if term:
-        providers = [row for row in providers if term in (row["specialty"] or "").casefold()]
     size = size_for(page_size, len(providers))
     return {
         "page": page,

@@ -1,10 +1,10 @@
 import "./home.js";
 import { endpoint, resultsFor, routeFor, stateQuery, localDay } from "./directory.mjs";
-import { $, displayLayout, message, setLoading, setupSizePicker, showScope, showSummary } from "./views.js";
+import { $, displayLayout, message, setupSizePicker, showScope, showSummary } from "./views.js";
 import { saved, showProviders, stepProfile, toggleSaved } from "./profiles.js";
 import { setupGuide } from "./guide.js";
 
-const scope = { view: "directory", state: "", specialty: "", page: 1, asOf: $("#as-of").value, standing: "" };
+const scope = { view: "directory", state: "", page: 1, asOf: $("#as-of").value, standing: "" };
 const guide = setupGuide(() => {
   const date = $("#as-of");
   scope.asOf = date.value = date.defaultValue;
@@ -25,12 +25,7 @@ function render() {
   showSummary(scope, result, data);
   showProviders(result.items, data.asOf);
   if (result.items.length) message("");
-  else if (scope.view === "directory" && scope.specialty.trim()) {
-    message("No providers match this specialty.", "Clear specialty", () => {
-      search(scope.state, "");
-      $("#specialty").focus();
-    });
-  } else if (scope.standing) {
+  else if (scope.standing) {
     message("No licenses in this group.", "Show all licenses", () => filter(""));
   } else if (scope.state) {
     message("No providers found for this state.", "Show all states", () => search(""));
@@ -50,7 +45,8 @@ async function load() {
   request = new AbortController();
   const { signal } = request;
   displayLayout(scope.view, layout);
-  setLoading(true);
+  $("#results").setAttribute("aria-busy", "true");
+  $("#results").inert = true;
   try {
     const response = await fetch(endpoint(scope), { signal });
     if (!response.ok) {
@@ -75,13 +71,15 @@ async function load() {
     $("#filter-help").hidden = scope.view !== "report";
     guide.refresh();
   } finally {
-    if (!signal.aborted) setLoading(false);
+    if (!signal.aborted) {
+      $("#results").setAttribute("aria-busy", "false");
+      $("#results").inert = false;
+    }
   }
 }
 
-function search(value, specialty = scope.specialty) {
+function search(value) {
   scope.state = stateQuery(value);
-  scope.specialty = specialty;
   scope.page = 1;
   scope.standing = "";
   return load();
@@ -92,7 +90,7 @@ function navigate() {
   $("dialog[open]")?.close();
   scope.view = view;
   guide.reset(view);
-  search(state, "");
+  search(state);
   window.scrollTo(0, 0);
 }
 
@@ -117,7 +115,6 @@ function filter(status) {
 }
 
 $("#search").onsubmit = event => { event.preventDefault(); search($("#query").value); };
-$("#specialty").oninput = event => search(scope.state, event.target.value);
 $("#query").onsearch = () => { if (!$("#query").value && scope.state) search(""); };
 $("#as-of").onchange = () => {
   if (!$("#as-of").reportValidity()) return;

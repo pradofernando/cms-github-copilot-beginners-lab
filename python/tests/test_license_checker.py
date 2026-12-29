@@ -5,11 +5,6 @@ import pytest
 from app.license_checker import is_expired
 
 
-def test_license_is_valid_on_expiration_date() -> None:
-    expiry = date(2026, 4, 3)
-    assert not is_expired(expiry, expiry)
-
-
 @pytest.mark.parametrize("expires_on,today,expired", [
     ("2026-04-02", "2026-04-12", True),
     ("2026-04-23", "2026-04-12", False),

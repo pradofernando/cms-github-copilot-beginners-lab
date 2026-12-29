@@ -59,30 +59,6 @@ test("a directory request omits report-only settings", () => {
   assert.equal(endpoint(query), "/providers?state=MD&page=1");
 });
 
-test("every directory page keeps the selected state and trimmed specialty", () => {
-  for (const page of [1, 2]) {
-    const query = { view: "directory", state: "PA", specialty: " cardio ", page, pageSize: 2 };
-    const url = new URL(endpoint(query), "http://localhost");
-    assert.deepEqual(Object.fromEntries(url.searchParams), {
-      state: "PA", specialty: "cardio", page: String(page), pageSize: "2",
-    });
-  }
-});
-
-test("clearing the specialty removes only that parameter, even for All", () => {
-  const query = { view: "directory", state: "VA", page: 1, pageSize: "all" };
-  const url = new URL(endpoint({ ...query, specialty: "Heart & Lung" }), "http://localhost");
-  assert.equal(url.searchParams.get("specialty"), "Heart & Lung");
-  url.searchParams.delete("specialty");
-  assert.equal(endpoint({ ...query, specialty: "   " }), url.pathname + url.search);
-});
-
-test("the Directory specialty never narrows the report or Saved requests", () => {
-  const query = { state: "VA", specialty: "cardio", asOf: "2026-04-03", page: 2 };
-  assert.equal(endpoint({ ...query, view: "report" }), "/providers/report?state=VA&asOf=2026-04-03");
-  assert.equal(endpoint({ ...query, view: "saved" }), "/providers?state=VA&pageSize=all");
-});
-
 test("a report requests all records in the selected region on the chosen date", () => {
   const query = { view: "report", state: "DC", page: 1, asOf: "2026-04-12" };
   assert.equal(endpoint(query), "/providers/report?state=DC&asOf=2026-04-12");

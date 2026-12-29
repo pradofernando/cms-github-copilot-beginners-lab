@@ -1,7 +1,10 @@
 package gov.cms.lab.providers.legacy;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.stereotype.Component;
@@ -17,32 +20,43 @@ public class LegacyReportBuilder {
     public record Report(LocalDate asOf, LocalDate cutoff, int total, List<Entry> items) {}
 
     public Report buildReport(List<Provider> rows, LocalDate asOf, Integer page, int pageSize) {
-        LocalDate today = asOf == null ? LocalDate.now() : asOf;
-        LocalDate cutoff = today.plusDays(30);
+        ZoneId zone = ZoneId.systemDefault();
+        Date now = asOf == null ? new Date() : Date.from(asOf.atStartOfDay(zone).toInstant());
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(now);
+        calendar.add(Calendar.DAY_OF_MONTH, 30);
+        LocalDate today = now.toInstant().atZone(zone).toLocalDate();
+        LocalDate cutoff = calendar.toInstant().atZone(zone).toLocalDate();
 
-        List<Entry> entries = new ArrayList<>(rows.size());
-        for (Provider provider : rows) {
-            String specialty = provider.specialty() == null ? "Not listed" : provider.specialty().trim();
+        List<Entry> entries = new ArrayList<>();
+        for (int i = 0; i < rows.size(); i++) {
+            Provider provider = rows.get(i);
+            String specialty = provider.specialty().trim();
             String description = specialty + " | " + provider.state();
-            entries.add(new Entry(provider, description, standingFor(provider, today, cutoff)));
+            String standing = provider.status();
+            if ("ACTIVE".equals(standing)) {
+                if (LicenseChecker.isExpired(provider.expiresOn(), today)) {
+                    standing = "EXPIRED";
+                } else if (!provider.expiresOn().isAfter(cutoff)) {
+                    standing = "EXPIRING_SOON";
+                }
+            }
+            entries.add(new Entry(provider, description, standing));
         }
         List<Entry> items = page == null ? entries : buildPage(entries, page, pageSize);
         return new Report(today, cutoff, entries.size(), items);
-    }
-
-    private String standingFor(Provider provider, LocalDate today, LocalDate cutoff) {
-        if (!"ACTIVE".equals(provider.status())) return provider.status();
-        if (LicenseChecker.isExpired(provider.expiresOn(), today)) return "EXPIRED";
-        return provider.expiresOn().isAfter(cutoff) ? "ACTIVE" : "EXPIRING_SOON";
     }
 
     public <T> List<T> buildPage(List<T> rows, int page, int pageSize) {
         if (page < 1 || pageSize < 1) {
             throw new IllegalArgumentException("Use a positive whole page number.");
         }
+        List<T> result = new ArrayList<>();
         long start = (long) (page - 1) * pageSize;
-        if (start >= rows.size()) return new ArrayList<>();
-        int end = (int) Math.min(start + pageSize, rows.size());
-        return new ArrayList<>(rows.subList((int) start, end));
+        if (start + pageSize > rows.size()) return result;
+        for (long i = start; i < rows.size() && i < start + pageSize; i++) {
+            result.add(rows.get((int) i));
+        }
+        return result;
     }
 }
