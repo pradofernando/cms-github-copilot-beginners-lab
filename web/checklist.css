@@ -1,0 +1,80 @@
+.check-link, .check-banner, .check-actions, #next-task, .check-stats {
+  display: flex; align-items: center; gap: 10px;
+}
+.check-link, #next-task {
+  width: 100%; padding: 13px 16px; text-align: left; border-radius: 12px;
+  background: var(--wash); color: var(--blue); font-weight: 650;
+}
+.check-link { margin-bottom: 16px; }
+#home-progress, #next-task svg { margin-left: auto; }
+.check-link:hover, #next-task:hover { box-shadow: inset 0 0 0 1px var(--blue); }
+.check-banner {
+  background: var(--sky); border: 1px solid var(--line); border-radius: 24px;
+  margin-top: 30px; padding: clamp(20px, 3vw, 36px); gap: 26px;
+}
+#check-ring {
+  display: grid; place-items: center; flex: none; width: 124px; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(var(--action) var(--complete), var(--chip-edge) 0);
+}
+#check-ring strong {
+  display: grid; place-items: center; width: 83%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--paper); color: var(--blue); font-size: 30px; letter-spacing: -.04em;
+}
+#check-track { font-size: 14px; color: var(--blue); font-weight: 700; }
+#check-title { margin: 4px 0 8px; }
+#check-total { color: var(--hero-text); font-weight: 600; }
+.check-actions { margin-left: auto; flex-direction: column; }
+#reset-progress { min-height: 36px; color: var(--hero-text); font-weight: 600; font-size: 14px; }
+#reset-progress:enabled:hover { text-decoration: underline; }
+#check-storage { margin: 18px 0 12px; color: var(--muted); }
+#next-task strong { white-space: nowrap; }
+#next-task span { font-weight: 500; color: var(--ink); }
+#check-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+.check-day {
+  --day: var(--blue); display: flex; flex-direction: column;
+  background: var(--paper); padding: 20px; border: 1px solid var(--line); border-radius: 18px;
+}
+.check-day:nth-child(2) { --day: var(--day-two, #087a70); }
+.check-day:nth-child(3) { --day: var(--day-three, #684ed6); }
+[data-theme="dark"] #check-days { --day-two: #5ee6cc; --day-three: #bbabff; }
+.check-stats { color: var(--day); justify-content: space-between; font-size: 14px; font-weight: 700; }
+.check-stats span { padding: 3px 10px; border-radius: 8px; background: color-mix(in srgb, var(--day) 12%, transparent); }
+.check-day h2 { margin-top: 12px; font-size: 20px; }
+.check-day progress {
+  appearance: none; border: 0; width: 100%; height: 6px; border-radius: 4px;
+  margin: 12px 0 10px; overflow: hidden; background: var(--soft);
+}
+.check-day progress::-webkit-progress-bar { background: var(--soft); }
+.check-day progress::-webkit-progress-value { background: var(--day); }
+.check-day progress::-moz-progress-bar { background: var(--day); }
+.check-day label {
+  display: flex; align-items: flex-start; gap: 10px; padding: 11px 4px;
+  cursor: pointer; border-bottom: 1px solid var(--line); line-height: 1.4;
+}
+.check-day label:has(:enabled):hover, .check-day label:focus-within { background: var(--soft); }
+.check-day input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; cursor: pointer; accent-color: var(--day); }
+.check-day label:has(:disabled), .check-day input:disabled { cursor: default; }
+.check-day input:disabled { opacity: 1; }
+.check-day input:checked + span { color: var(--muted); text-decoration: line-through; }
+.check-day code { color: var(--muted); font-size: 12px; margin-top: auto; padding-top: 16px; overflow-wrap: anywhere; }
+:is(#progress-summary, #progress-reset) h2 { margin-right: 32px; }
+:is(#progress-summary, #progress-reset) p { color: var(--muted); margin: 12px 0 16px; }
+#progress-reset .actions { justify-content: space-between; }
+#progress-reset .primary { margin: 0; }
+#summary-text code { flex-basis: 100%; max-height: 45dvh; overflow: auto; white-space: pre-wrap; font: inherit; }
+
+@media (max-width: 960px) {
+  #check-days { grid-template-columns: 1fr; }
+  .check-banner { margin-top: 20px; gap: 16px; }
+}
+@media (max-width: 700px) {
+  .check-banner { flex-wrap: wrap; padding: 16px; }
+  .check-banner > div:nth-child(2) { flex: 1; }
+  #check-title { font-size: 25px; }
+  #check-ring { width: 76px; }
+  #check-ring strong { font-size: 20px; }
+  .check-actions { margin: 0; width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+  .check-actions .primary { padding-inline: 12px; font-size: 14px; }
+  #next-task { flex-wrap: wrap; }
+  #next-task span { order: 1; width: 100%; }
+}

@@ -7,7 +7,9 @@ const hint = $("#quick-hint");
 const back = $("#quick-back");
 const next = $("#quick-next");
 const title = $("#quick-title");
-const pageNames = { home: "Home", directory: "Directory", report: "License report", saved: "Saved" };
+const pageNames = {
+  home: "Home", directory: "Directory", report: "License report", saved: "Saved", checklist: "Checklist",
+};
 
 export function setupGuide(showMarylandReport) {
   let view, current, target;

@@ -22,6 +22,23 @@ const home = [
   },
 ];
 
+const checklist = [
+  {
+    title: "Record your own progress",
+    why: "Earlier days marked Included come with the checkpoint. You control the remaining checkmarks.",
+    tryIt: "Check a task after verifying it. Uncheck it to revisit it. Next up takes you to the first unfinished task.",
+    target: "#check-days input:enabled",
+    prompt: "Ask me for evidence that I completed my current lab step. Help me identify one more check without giving away the solution.",
+  },
+  {
+    title: "Show how far you've come",
+    why: "The summary lists completed tasks by day and suggests what to try next.",
+    tryIt: "Choose Share progress to preview the summary. Copy it only if you want to share it.",
+    target: "#share-progress",
+    prompt: "Based on my lab checklist summary, suggest one question to guide my next step. Don't edit my code.",
+  },
+];
+
 const search = {
   title: "Find practices by state",
   why: "A state limits the directory to practices in that region.",
@@ -138,6 +155,7 @@ const remove = {
 export function guideSteps(view, { hasRows, hasStandings, hasBookmarks }) {
   switch (view) {
     case "home": return home;
+    case "checklist": return checklist;
     case "directory": return [search, licenses, paging, hasRows ? bookmark : allStates];
     case "report": return hasStandings
       ? [reportExample, standings, dates, hasRows ? compare : clearStanding]

@@ -1,10 +1,14 @@
-import { dateLabel, labels, pageLinks, readSize, states } from "./directory.mjs";
+import { dateLabel, isLabView, labels, pageLinks, readSize, states } from "./directory.mjs";
 
 export const $ = selector => document.querySelector(selector);
 export const all = selector => document.querySelectorAll(selector);
+export const startDay = Number(document.documentElement.dataset.startDay);
+export const startKey = `${document.documentElement.dataset.lab}.start${startDay}`;
 const labName = $(".brand span").textContent;
 
 const sections = {
+  home: ["Home"],
+  checklist: ["Checklist"],
   directory: ["Provider Directory", "Explore providers and license details by state."],
   saved: ["Saved providers", "Your shortlist, saved in this browser."],
   report: ["License report", "Check license standings and see what expires in the next 30 days."],
@@ -15,12 +19,12 @@ export function showScope({ view, state }) {
     if (link.hash === `#${view}`) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  const home = view === "home";
-  $("#home").hidden = !home;
-  $(".hero").hidden = $("#results").hidden = home;
-  document.title = `${home ? "Home" : sections[view][0]} | ${labName}`;
-  if (home) return;
+  $("#home").hidden = view !== "home";
+  $("#checklist").hidden = view !== "checklist";
+  $(".hero").hidden = $("#results").hidden = isLabView(view);
   const [title, subtitle] = sections[view];
+  document.title = `${title} | ${labName}`;
+  if (isLabView(view)) return;
   $("#title").textContent = title;
   $("#subtitle").textContent = subtitle;
   $("#search").hidden = view === "report";
@@ -120,7 +124,7 @@ export function enableCopy(button) {
       await navigator.clipboard.writeText(text.textContent);
     } catch (error) {
       clearTimeout(reset);
-      console.error("Could not copy the prompt", error);
+      console.error("Could not copy text", error);
       button.dataset.feedback = "manual";
       label.textContent = "Select and copy";
       window.getSelection()?.selectAllChildren(text);

@@ -32,7 +32,7 @@ For example, try changing the number of results on a page. The list changes, but
 | [2: Test and change](labs/day2-tests-and-refactor.md) | Turn a story into examples, write tests first, and plan a refactor that preserves behavior. | [Specialty-filter story](backlog/ISSUE-03-filter-by-specialty.md), track tests, and the report builder. |
 | [3: Review and extend](labs/day3-review-and-extend.md) | Review code critically, practice secure coding, and use instructions, agents, and skills. | The [CSV export story](backlog/ISSUE-05-export-csv.md) and your proposed changes. |
 
-The backlog files are **requests for future work**, not features you need to find in the starting interface. Follow the instructor's checkpoint for the current day.
+**Start Day 1 on `main`.** The starter tests should pass, but the four symptoms in the bug hunt are still there for you to investigate. The specialty filter and CSV export are later exercises, not features of the starter. If you already see a **Specialty** box on your first visit, check your starting branch with the instructor.
 
 ## Start here in 5 minutes
 
@@ -63,7 +63,7 @@ The backlog files are **requests for future work**, not features you need to fin
 
 **Once the server starts**, leave its terminal open. Open [Java on port 8080](http://127.0.0.1:8080/) or [Python on port 8000](http://127.0.0.1:8000/). If you see the Home page pictured above, you're ready. You don't need to start a second server.
 
-**Next:** [Try the directory](#try-the-directory) | [Test your fork before Day 3](#test-your-fork-before-day-3)
+**Next:** [Try the directory](#try-the-directory) | [Test your fork before Day 3](#test-your-fork-before-day-3) | [Track your progress](#track-your-progress)
 
 **No Lab Setup in Chat?** Follow the manual [Java](#java-track) or [Python](#python-track) instructions below. The first run needs internet access to download dependencies. After that, the app uses the local API, local artwork, and an in-memory database. No separate database server, cloud subscription, API key, or front-end build is required.
 
@@ -152,11 +152,26 @@ Open the local URL for your track, **not** the HTML file directly. Choose **Quic
 
 ### Get help on the current page
 
-Select **Quick guide** in the lower-right corner of Home, Directory, License report or Saved. Each step explains why a control matters and gives you something to try.
+Select **Quick guide** in the lower-right corner of Home, Directory, License report, Saved or Checklist. Each step explains why a control matters and gives you something to try.
 
 - Choose **Show me** to find and focus the control. Use **Back** and **Next** to move through the steps.
 - Expand **Copilot hint** and select **Copy**. Paste the prompt into Copilot Chat in VS Code. Nothing is sent automatically. Use only fictional data.
 - Choose **Hide** or press **Esc** to put the guide away. Reopen it to resume on the same page. **Done** resets the guide. Switching pages closes it.
+
+### Track your progress
+
+Open **Checklist** in the navigation bar or **Lab checklist** on Home. Each starting point opens on its own day. Earlier days marked **Included** are already checked because the checkpoint supplies that work. Verify the remaining tasks before checking them yourself.
+
+| Starting branch | Work already included | Initial progress | First task |
+| --- | --- | --- | --- |
+| `main` | None. Start with the original bug hunt. | 0 of 21 (0%) | Day 1 |
+| `checkpoint/day2-start` | Day 1 fixes and regression tests | 7 of 21 (33%) | Day 2 |
+| `checkpoint/day3-start` | Days 1 and 2, including the specialty filter and report refactor | 14 of 21 (67%) | Day 3 |
+
+- **Next up** takes you to the first unchecked task. Uncheck any item to revisit it.
+- **Share progress** separates included work from your own checkmarks and shows your next step. Copy the summary if you want to share it. Nothing is submitted automatically.
+- Your marks and selected Home tab are saved separately for each starting point in this browser on this host and port. Switching Home tabs does not change your starting point or give you credit.
+- **Reset checklist** clears only your own checkmarks after confirmation. Included tasks stay checked. It does not undo code changes or switch branches.
 
 ### Find today's handout and hints
 
@@ -300,7 +315,7 @@ You can also run the Python tests from the repository root with `.\python\.venv\
 
 The optional [shared UI tests](tests/directory.test.mjs) use Node.js 22 or newer and its built-in test runner. There is no `npm install` step. Node.js is not required to open the app or run either track's tests.
 
-To check the [quick guides](tests/guide.test.mjs) alongside the directory, run `node --test .\tests\directory.test.mjs .\tests\guide.test.mjs` from the repository root.
+To check the [quick guides](tests/guide.test.mjs) and [checklist](tests/checklist.test.mjs) alongside the directory, run `node --test .\tests\directory.test.mjs .\tests\guide.test.mjs .\tests\checklist.test.mjs` from the repository root.
 
 To create and run a standalone Java package from `java`:
 
@@ -324,6 +339,8 @@ The package includes the page and SQL resources. The Python track runs directly 
 The included [Lab Setup agent](.github/agents/lab-setup.agent.md) is a set of instructions and tools for preparing your chosen track. Open the repository root in VS Code, open Chat, choose **Lab Setup** from the agent picker and send `Set me up for Day 1.` Its tool list has no edit tool, but terminal commands can still change your environment or switch branches, so **review each command before approving it**. On Day 3 you will examine and build custom agents.
 
 ## Fell behind?
+
+The checkpoint branches contain work from earlier labs. Keep them separate from `main` so new participants start with the original exercises.
 
 Use catch-up **only after the instructor announces that the checkpoint branches are available**. In a Git clone, ask **Lab Setup** to `Set me up for Day 2` or `Set me up for Day 3`. It stops if you have uncommitted changes. To switch manually, check your work first and save any changes with a commit or stash before switching.
 
@@ -361,7 +378,7 @@ Using a ZIP? Save your work. On the original repository page, choose the checkpo
 | Python cannot import `app` or `fastapi` | Run from `python`. Use the same virtual environment executable for installation, tests, and Uvicorn. |
 | The port is already in use | Stop your previous instance with **Ctrl+C**, or run Uvicorn with `--port 8001` or the Java JAR with `--server.port=8081`. Open the matching URL. |
 | The interface loads but no data appears | Open `/providers` on the same host and port. Confirm the server is running, then clear the state selection and retry. |
-| Changes are not visible | Restart the server. Rebuild the Java package if running from a JAR, then refresh the browser. |
+| Changes are not visible | Restart the server. Rebuild the Java package if running from a JAR, then hard refresh the browser with **Ctrl+Shift+R** (**Cmd+Shift+R** on macOS). |
 | Preferences disappear | Use the same browser, host, and port. Private browsing or blocked site storage can prevent preferences from surviving a reload. |
 
 When requesting help, share your track, the command you ran, and a short sanitized error message. Never share real records, access tokens, or confidential system information.

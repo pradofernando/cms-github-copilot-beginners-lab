@@ -31,6 +31,9 @@
   <symbol id="bookmark" viewBox="0 0 24 24">
     <path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/>
   </symbol>
+  <symbol id="checklist" viewBox="0 0 24 24">
+    <path d="m2 6 2 2 4-5m3 3h11M2 16l2 2 4-5m3 3h11"/>
+  </symbol>
   <symbol id="flask" viewBox="0 0 24 24">
     <path d="M8 3h8m-6 0v7L4 19a1.4 1.4 0 0 0 1.3 2h13.4a1.4 1.4 0 0 0 1.3-2L14 10V3M7 15q2-2 5 0t5 0"/>
   </symbol>

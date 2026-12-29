@@ -5,9 +5,13 @@ export const labels = {
 
 export function routeFor(hash) {
   const [name, query] = hash.slice(1).split("?");
-  const view = ["directory", "report", "saved"].includes(name) ? name : "home";
+  const view = ["directory", "report", "saved", "checklist"].includes(name) ? name : "home";
   const state = view === "directory" ? new URLSearchParams(query).get("state") ?? "" : "";
   return { view, state };
+}
+
+export function isLabView(view) {
+  return view === "home" || view === "checklist";
 }
 
 export function stateQuery(input) {

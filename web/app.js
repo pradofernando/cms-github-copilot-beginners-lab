@@ -1,5 +1,6 @@
 import "./home.js";
-import { endpoint, resultsFor, routeFor, stateQuery, localDay } from "./directory.mjs";
+import "./checklist.js";
+import { endpoint, isLabView, resultsFor, routeFor, stateQuery, localDay } from "./directory.mjs";
 import { $, displayLayout, message, setupSizePicker, showScope, showSummary } from "./views.js";
 import { saved, showProviders, stepProfile, toggleSaved } from "./profiles.js";
 import { setupGuide } from "./guide.js";
@@ -38,7 +39,7 @@ function render() {
 async function load() {
   request?.abort();
   showScope(scope);
-  if (scope.view === "home") {
+  if (isLabView(scope.view)) {
     pages = 0;
     return;
   }
@@ -173,7 +174,7 @@ document.addEventListener("keydown", event => {
   } else if (!event.repeat && event.key.toLowerCase() === "d") {
     $("#theme").click();
   } else if (event.key === "?") $("#help").click();
-  else if (event.key === "/" && !$("#search").hidden && scope.view !== "home") {
+  else if (event.key === "/" && !$("#search").hidden && !isLabView(scope.view)) {
     event.preventDefault();
     $("#query").select();
   }

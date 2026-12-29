@@ -1,4 +1,4 @@
-import { $, all, announce, copyRow, enableCopy, escapeHtml } from "./views.js";
+import { $, all, announce, copyRow, enableCopy, escapeHtml, startDay, startKey } from "./views.js";
 import { days, trackLabel } from "./setup.mjs";
 
 function dayPanel({ number, handout, today, setupMessage, hints, sharedPrompt }) {
@@ -77,6 +77,10 @@ $("#home").innerHTML = `
     <section aria-labelledby="days-title">
       <h2 id="days-title">Your three days in the lab</h2>
       <p>Both tracks use the same page and data. The app runs locally without Copilot. You use Copilot in VS Code to explore the code and check its suggestions against the tests.</p>
+      <a class="check-link" href="#checklist">
+        <svg aria-hidden="true"><use href="icons.svg?v=2#checklist"/></svg>Lab checklist
+        <span id="home-progress"></span><svg aria-hidden="true"><use href="icons.svg#right"/></svg>
+      </a>
       <details open>
         <summary><span>Day 1</span>Understand and debug<svg><use href="icons.svg#right"/></svg></summary>
         <p>Follow a search from the browser to the database. If the app behaves differently than you expect, record what happened and use the debugger to investigate.</p>
@@ -124,7 +128,7 @@ $("#home").innerHTML = `
 `;
 
 $("#tour-start").onclick = () => $("#tour").showModal();
-const dayKey = `${document.documentElement.dataset.lab}.setupDay`;
+const dayKey = `${startKey}.setupDay`;
 const tabs = [...all('.setup [role="tab"]')];
 
 function selectTab(selected) {
@@ -142,7 +146,7 @@ try {
 } catch (error) {
   console.warn("Cannot read the saved lab day", error);
 }
-selectTab(tabs.find(tab => tab.value === savedDay) ?? tabs[0]);
+selectTab(tabs.find(tab => tab.value === savedDay) ?? tabs[startDay - 1]);
 
 for (const [index, tab] of tabs.entries()) {
   tab.onclick = () => {
