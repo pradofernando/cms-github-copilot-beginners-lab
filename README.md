@@ -65,6 +65,22 @@ The backlog files are **requests for future work**, not features you need to fin
 
 **No Lab Setup in Chat?** Follow the manual [Java](#java-track) or [Python](#python-track) instructions below. The first run needs internet access to download dependencies. After that, the app uses the local API, local artwork, and an in-memory database. No separate database server, cloud subscription, API key, or front-end build is required.
 
+### Test your fork before Day 3
+
+On Day 3, you'll open a pull request in your own fork. Try it once first.
+
+1. [Fork the lab](https://github.com/pradofernando/cms-github-copilot-beginners-lab/fork). Already have a fork? Open it.
+2. Change one line in the README on a new branch.
+   - On your fork, open `README.md`, select the pencil, change one line and select **Commit changes**.
+   - Choose the option to create a new branch and start a pull request, then select **Propose changes**.
+3. Open a pull request to **your own** `main`. Check that the base repository is **your fork**, not `pradofernando`. Then select **Create pull request**.
+
+![1. Fork the lab: choose your account as Owner. 2. Change one line: use a new branch. 3. Open a pull request: send it to your own main. Close it without merging. No Actions needed.](docs/images/fork-test.svg)
+
+Close the pull request without merging it. You don't need to turn on Actions. This lab has no `ci` check, so nothing will run.
+
+**Can't open a pull request?** You can still do every exercise on your computer.
+
 ### Can't fork?
 
 On the [original course repository](https://github.com/pradofernando/cms-github-copilot-beginners-lab), select **Code > Download ZIP**, extract the archive, and open the extracted folder. Or clone the original directly to work locally:
