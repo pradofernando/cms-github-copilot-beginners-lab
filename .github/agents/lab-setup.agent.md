@@ -29,6 +29,16 @@ For "Set me up for Day 2", "Set me up for Day 3" or the equivalent catch-up requ
    - Day 3: `git switch --no-track -c my-day3 upstream/checkpoint/day3-start`
 5. If a checkpoint is not available, stop and refer the attendee to the instructor. Do not substitute another branch.
 
+## Restart only on request
+
+For "Restart my app", only restart the server:
+
+1. Ask which track if you don't know it.
+2. Ask the attendee to press Ctrl+C in the terminal running the app. Wait for them to confirm.
+3. Start that track's server again and confirm the page responds.
+
+Skip the tool checks, installs and tests. A failing test doesn't block a restart. On Day 2 it's expected.
+
 ## Prepare and run only the chosen track
 
 Check prerequisites first. If a tool is missing or too old, explain what to install, then stop. Never install it yourself.
