@@ -89,11 +89,53 @@ export function showSummary({ view, state, page, standing }, result, data) {
 
 export function message(text, action, handler) {
   $("#message").hidden = !text;
+  $("#filter-help").hidden = true;
   $("#message p").textContent = text;
-  const button = $("#message button");
+  const button = $("#message .primary");
   button.hidden = !action;
   button.textContent = action ?? "";
   button.onclick = handler ?? null;
+}
+
+export function escapeHtml(text) {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+export function copyRow(text, label) {
+  return `<div class="copy-row">
+    <code>${escapeHtml(text)}</code>
+    <button type="button" class="copy" aria-label="Copy ${escapeHtml(label)}">
+      <svg aria-hidden="true"><use href="icons.svg#copy"/></svg><span>Copy</span>
+    </button>
+  </div>`;
+}
+
+export function enableCopy(button) {
+  const text = button.previousElementSibling;
+  const label = button.querySelector("span");
+  let reset;
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+    } catch (error) {
+      clearTimeout(reset);
+      console.error("Could not copy the prompt", error);
+      button.dataset.feedback = "manual";
+      label.textContent = "Select and copy";
+      window.getSelection()?.selectAllChildren(text);
+      announce("Clipboard unavailable. Select and copy the text.");
+      return;
+    }
+    clearTimeout(reset);
+    button.dataset.feedback = "copied";
+    label.textContent = "✓ Copied";
+    announce("Copied to clipboard.");
+    reset = setTimeout(() => {
+      delete button.dataset.feedback;
+      label.textContent = "Copy";
+    }, 2000);
+  };
 }
 
 export function setupSizePicker(change) {

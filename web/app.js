@@ -2,8 +2,14 @@ import "./home.js";
 import { endpoint, resultsFor, routeFor, stateQuery, localDay } from "./directory.mjs";
 import { $, displayLayout, message, setupSizePicker, showScope, showSummary } from "./views.js";
 import { saved, showProviders, stepProfile, toggleSaved } from "./profiles.js";
+import { setupGuide } from "./guide.js";
 
 const scope = { view: "directory", state: "", page: 1, asOf: $("#as-of").value, standing: "" };
+const guide = setupGuide(() => {
+  const date = $("#as-of");
+  scope.asOf = date.value = date.defaultValue;
+  return search("MD");
+});
 scope.pageSize = setupSizePicker(size => {
   scope.pageSize = size;
   scope.page = 1;
@@ -26,6 +32,7 @@ function render() {
   } else if (scope.view === "saved") {
     message("Bookmark a provider to start your shortlist.", "Browse directory", () => location.hash = "directory");
   } else message("No providers found.");
+  guide.refresh();
 }
 
 async function load() {
@@ -61,6 +68,8 @@ async function load() {
     $("#pages").replaceChildren();
     showProviders([]);
     message(error.message, "Try again", load);
+    $("#filter-help").hidden = scope.view !== "report";
+    guide.refresh();
   } finally {
     if (!signal.aborted) {
       $("#results").setAttribute("aria-busy", "false");
@@ -73,13 +82,14 @@ function search(value) {
   scope.state = stateQuery(value);
   scope.page = 1;
   scope.standing = "";
-  load();
+  return load();
 }
 
 function navigate() {
   const { view, state } = routeFor(location.hash);
   $("dialog[open]")?.close();
   scope.view = view;
+  guide.reset(view);
   search(state);
   window.scrollTo(0, 0);
 }
@@ -138,7 +148,18 @@ document.addEventListener("click", event => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.ctrlKey || event.metaKey || event.altKey || $("dialog[open]:not(#profile)")) return;
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const dialog = $("dialog[open]");
+  if (event.key === "Escape" && dialog) {
+    event.preventDefault();
+    dialog.close();
+    return;
+  }
+  if (dialog && dialog !== $("#profile")) return;
+  if (event.key === "Escape" && guide.hide()) {
+    event.preventDefault();
+    return;
+  }
   if (event.target.matches("input, select")) {
     if (event.key === "Escape") event.target.blur();
     return;
@@ -147,6 +168,8 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowLeft") step(-1);
   if ($("#profile").open) {
     if (!event.repeat && event.key.toLowerCase() === "s") $("#profile .save").click();
+  } else if (!event.repeat && event.key.toLowerCase() === "g") {
+    guide.toggle();
   } else if (!event.repeat && event.key.toLowerCase() === "d") {
     $("#theme").click();
   } else if (event.key === "?") $("#help").click();

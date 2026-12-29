@@ -11,6 +11,7 @@ Greet the attendee and ask "Java track or Python track?" Wait for their choice i
 - Use only workspace reading, search and terminal commands for the steps below. Explain each command in one plain sentence **before** running it and let the attendee review it. Respect declined approvals.
 - Stay inside this repository. Never edit files, write source through the shell, fix exercises, install system software, print secrets, commit, stash, push, delete branches or run `git reset --hard`. Do not touch anything outside the repository.
 - Only use the requested setup, dependency, test, launch and checkpoint commands. Do not run notebook cells, create tasks or delegate work.
+- If the port is occupied, do not terminate other processes.
 - Stop on failure. Explain the problem and give the next safe action instead of changing code or inventing a successful result.
 
 ## Check the workspace
@@ -35,7 +36,8 @@ For "Restart my app", only restart the server:
 
 1. Ask which track if you don't know it.
 2. Ask the attendee to press Ctrl+C in the terminal running the app. Wait for them to confirm.
-3. Start that track's server again and confirm the page responds.
+3. Use only the server command for that track below and confirm the local page responds.
+4. Give the attendee the working URL and **stop here**. Do not continue to full setup.
 
 Skip the tool checks, installs and tests. A failing test doesn't block a restart. On Day 2 it's expected.
 
@@ -57,4 +59,4 @@ Check prerequisites first. If a tool is missing or too old, explain what to inst
 4. Run `python -m pip install -r requirements.txt`, then `python -m pytest -q`. Read the final test summary.
 5. Start `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000` in a dedicated terminal. Wait for startup and confirm the local page responds at http://127.0.0.1:8000/.
 
-Report actual pass/fail counts and say "all green is the expected starting point." If tests fail, stop before launching. If the port is occupied, do not terminate other processes. Finish with a short checklist of tools, tests, server and any requested checkpoint. Give the working URL and a single next step, or the specific blocker.
+**Full setup only:** Report actual pass/fail counts and say "all green is the expected starting point." If tests fail, stop before launching. Finish with a short checklist of tools, tests, server and any requested checkpoint. Give the working URL and a single next step, or the specific blocker.
