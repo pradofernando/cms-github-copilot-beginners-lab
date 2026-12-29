@@ -18,6 +18,7 @@ Continue your own work. For an instructor checkpoint, save your changes first an
 3. Use a coding agent rather than **Reviewer** to implement one agreed behavior at a time. Use only fictional data. Inspect the output yourself.
 4. Run your [track tests](../README.md#build-and-test) and, if the browser changed, the UI tests. Ask **Reviewer** to review the diff and record which suggestions you accepted or rejected.
    On a fork, GitHub targets the original repository by default. Change the base repository to your own fork before you create the pull request.
+   If you haven't already, [test your fork](../README.md#test-your-fork-before-day-3).
 
 ## Prompts to try
 
