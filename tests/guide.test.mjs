@@ -1,6 +1,22 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { requestAdvice } from "../web/directory.mjs";
 import { guideSteps } from "../web/guide-steps.mjs";
+
+test("a report HTTP 500 confirms the server answered instead of recommending a restart", () => {
+  const advice = requestAdvice("report", 500);
+  assert.match(advice, /server responded.*500.*report failed/i);
+  assert.doesNotMatch(advice, /restart/i);
+});
+
+test("only a missing response suggests checking the terminal and restarting the app", () => {
+  for (const view of ["directory", "report", "saved"]) {
+    assert.match(requestAdvice(view, undefined), /terminal.*Restart my app/);
+    for (const status of [200, 400, 404, 500, 503]) {
+      assert.doesNotMatch(requestAdvice(view, status), /restart/i);
+    }
+  }
+});
 
 test("a report that failed to load offers the Maryland example before any standing controls", () => {
   const failed = guideSteps("report", { hasStandings: false, hasRows: false });

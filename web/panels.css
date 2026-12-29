@@ -12,6 +12,11 @@
 #standings i::before { content: ""; display: block; height: 100%; border-radius: inherit; width: var(--share); background: var(--dot, var(--blue)); }
 #message { background: var(--paper); border: 1px dashed var(--chip-edge); text-align: center; border-radius: 18px; padding: 48px 20px; }
 #message p { color: var(--muted); font-size: 17px; }
+#request-advice { max-width: 58ch; margin: 0 auto 12px; font-size: 16px; font-weight: 600; }
+#request-advice:not([hidden]) + p {
+  font: 14px/1.5 Consolas, monospace; overflow-wrap: anywhere; background: var(--soft);
+  padding: 8px 12px; border-radius: 8px; width: fit-content; max-width: 100%; margin: auto;
+}
 #message button { margin-top: 18px; }
 #toast {
   position: fixed; z-index: 1; bottom: 24px; left: 50%; translate: -50% 0;
