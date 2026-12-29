@@ -36,8 +36,11 @@ The backlog files are **requests for future work**, not features you need to fin
 
 ## Start here in 5 minutes
 
-1. **Fork the [course repository](https://github.com/pradofernando/cms-github-copilot-beginners-lab).** Leave **Copy the main branch only** checked. Class checkpoints come from the original repository.
-2. **Clone your fork.** On your fork's GitHub page, choose **Code > HTTPS** and copy the URL. Replace `YOUR-FORK-URL` with that address, then run these commands in a terminal:
+1. **Open the original course repository.** Sign in to GitHub and go to <https://github.com/pradofernando/cms-github-copilot-beginners-lab>.
+2. **Create your fork.** Select **Fork** in the upper-right corner. Choose your GitHub account as **Owner**, keep the repository name, leave **Copy the main branch only** checked, and select **Create fork**. If you already have a fork, open it instead.
+3. **Clone your fork to your computer.** On your fork's page, select **Code > HTTPS** and copy the URL. Check that it contains **your username** instead of `pradofernando`. It should look like `https://github.com/YOUR-USERNAME/cms-github-copilot-beginners-lab.git`.
+
+   Replace `YOUR-FORK-URL` below with the full URL you copied, then run these commands in a terminal:
 
    ```powershell
    git clone YOUR-FORK-URL cms-github-copilot-beginners-lab
@@ -45,8 +48,10 @@ The backlog files are **requests for future work**, not features you need to fin
    code .
    ```
 
-3. **Check the folder in VS Code.** You should see `db`, `java`, `labs`, `python`, and `web` together in Explorer. If `code .` didn't work, choose **File > Open Folder** and open `cms-github-copilot-beginners-lab`, not just one language folder.
-4. **Start one track.** In VS Code Chat, choose **Lab Setup** from the agent picker and send:
+   Push your work to your fork (`origin`). Use the original course repository (`upstream`) for [catch-up checkpoints](#fell-behind).
+
+4. **Check the folder in VS Code.** You should see `db`, `java`, `labs`, `python`, and `web` together in Explorer. If `code .` didn't work, choose **File > Open Folder** and open `cms-github-copilot-beginners-lab`, not just one language folder.
+5. **Start one track.** In VS Code Chat, choose **Lab Setup** from the agent picker and send:
 
    ```text
    Set me up for Day 1.
@@ -62,13 +67,13 @@ The backlog files are **requests for future work**, not features you need to fin
 
 ### Can't fork?
 
-Use **Code > Download ZIP**, extract the archive, and open the extracted folder. Or clone the original lab repository directly:
+On the [original course repository](https://github.com/pradofernando/cms-github-copilot-beginners-lab), select **Code > Download ZIP**, extract the archive, and open the extracted folder. Or clone the original directly to work locally:
 
 ```powershell
 git clone https://github.com/pradofernando/cms-github-copilot-beginners-lab
 ```
 
-The application and exercises run locally. A ZIP has no Git history or remotes; use a clone if you want to switch to a course checkpoint.
+Cloning the original does not create a fork or give you permission to push to it. A ZIP has no Git history or remotes; use a clone if you want to switch to a course checkpoint.
 
 ### Choose your track
 
