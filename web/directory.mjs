@@ -6,8 +6,20 @@ export const labels = {
 export function routeFor(hash) {
   const [name, query] = hash.slice(1).split("?");
   const view = ["directory", "report", "saved", "checklist"].includes(name) ? name : "home";
-  const state = view === "directory" ? new URLSearchParams(query).get("state") ?? "" : "";
-  return { view, state };
+  const params = new URLSearchParams(query);
+  const state = view === "directory" ? params.get("state") ?? "" : "";
+  const task = params.get("task");
+  return task ? { view, state, task } : { view, state };
+}
+
+export function requestAdvice(view, status) {
+  if (status === undefined) {
+    return 'The browser could not reach the lab server. Check its terminal. If the server stopped, ask Lab Setup: "Restart my app".';
+  }
+  if (view === "report" && status === 500) {
+    return "The server responded (HTTP 500), but the License report failed. Record the state and date, then try MD on the same date for comparison.";
+  }
+  return "";
 }
 
 export function isLabView(view) {
@@ -92,6 +104,32 @@ export function readSaved(text) {
 export function localDay(now) {
   const local = new Date(now.getTime() - now.getTimezoneOffset() * 60_000);
   return local.toISOString().slice(0, 10);
+}
+
+export function calendarDays(iso) {
+  const date = new Date(`${iso.slice(0, 7)}-01`);
+  const month = date.getUTCMonth();
+  const days = Array(42).fill(null);
+  let slot = date.getUTCDay();
+  while (date.getUTCMonth() === month) {
+    days[slot++] = date.toISOString().slice(0, 10);
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
+  return days;
+}
+
+export function moveCalendar(iso, { months = 0, days = 0 }, { min, max }) {
+  const date = new Date(iso);
+  if (months) {
+    const day = date.getUTCDate();
+    // Day zero of the following month gives us the last available day.
+    date.setUTCMonth(date.getUTCMonth() + months + 1, 0);
+    date.setUTCDate(Math.min(day, date.getUTCDate()));
+  }
+  date.setUTCDate(date.getUTCDate() + days);
+  if (date < new Date(min)) return min;
+  if (date > new Date(max)) return max;
+  return date.toISOString().slice(0, 10);
 }
 
 const dates = new Intl.DateTimeFormat("en-US", {

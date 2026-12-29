@@ -99,8 +99,8 @@ const standings = {
 const dates = {
   title: "Check the 30-day window",
   why: "As of sets the start of the renewal window. Today uses your device's date.",
-  tryIt: "Set As of to March 15, 2026. Choose MD and look for a window ending April 14.",
-  target: "#as-of",
+  tryIt: "Open the calendar to type a year and pick a month and day. Choose Lab date to return to March 15, 2026. For MD, look for a window ending April 14.",
+  target: "#open-calendar",
   prompt: "How can I test the end of a 30-day window by changing just the report date? Give me a hint, not the answer.",
 };
 

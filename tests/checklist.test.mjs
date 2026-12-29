@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isLabView, routeFor } from "../web/directory.mjs";
-import { checklistDays, progressFor, progressSummary, readProgress } from "../web/progress.mjs";
+import { endpoint, isLabView, routeFor } from "../web/directory.mjs";
+import { checklistDays, progressFor, progressSummary, readProgress, taskForView } from "../web/progress.mjs";
 
 const tasks = checklistDays.flatMap(day => day.tasks);
 
@@ -9,6 +9,26 @@ test("the checklist opens directly without inheriting a provider search", () => 
   const route = routeFor("#checklist?state=MD");
   assert.deepEqual(route, { view: "checklist", state: "" });
   assert.ok(isLabView(route.view));
+});
+
+test("a checklist visit remembers the exact task without adding it to the provider request", () => {
+  for (const [view, id] of [["directory", "trace"], ["report", "expiry"], ["report", "plan"]]) {
+    const route = routeFor(`#${view}?task=${id}`);
+    const task = taskForView(route.view, route.task);
+    assert.equal(task.id, id);
+    const url = endpoint({ ...route, page: 1, asOf: "2026-03-15" });
+    assert.ok(!url.includes("task="));
+    const back = routeFor(`#checklist?task=${task.id}`);
+    assert.equal(taskForView(back.view, back.task), task);
+  }
+});
+
+test("plain navigation and unrelated or unknown task IDs never offer a stale return link", () => {
+  assert.equal(taskForView("report", routeFor("#report").task), undefined);
+  assert.equal(taskForView("report", "paging"), undefined);
+  assert.equal(taskForView("saved", "state"), undefined);
+  assert.equal(taskForView("checklist", "unknown"), undefined);
+  assert.equal(taskForView("directory", "share"), undefined);
 });
 
 test("a new participant starts with no credit and the first Day 1 task", () => {

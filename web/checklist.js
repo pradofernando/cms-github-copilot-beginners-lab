@@ -1,5 +1,5 @@
 import { trackLabel } from "./setup.mjs";
-import { checklistDays, progressFor, progressSummary, readProgress } from "./progress.mjs";
+import { checklistDays, progressFor, progressSummary, readProgress, taskForView } from "./progress.mjs";
 import { $, all, announce, copyRow, enableCopy, escapeHtml, startDay, startKey } from "./views.js";
 
 const key = `${startKey}.checklist`;
@@ -8,7 +8,15 @@ const storageNote = $("#check-storage");
 const savedMessage = storageNote.textContent;
 const next = $("#next-task");
 const summary = $("#progress-summary");
+const destinations = { directory: "Directory", report: "License report" };
 let checked;
+
+function taskLink(task) {
+  if (!task.view) return "";
+  return `<a class="task-open" href="#${task.view}?task=${encodeURIComponent(task.id)}">
+    Open ${destinations[task.view]} <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg>
+  </a>`;
+}
 
 $("#check-track").textContent = `${track} · Day ${startDay} start`;
 $("#check-days").innerHTML = checklistDays.map(day => `
@@ -33,6 +41,7 @@ $("#check-days").innerHTML = checklistDays.map(day => `
           <div class="task-notes">
             <h3>What to do</h3>
             <p>${escapeHtml(task.tryIt)}</p>
+            ${taskLink(task)}
             <h3>Done when</h3>
             <p>${escapeHtml(task.doneWhen)}</p>
             <h3>Copilot hint</h3>
@@ -104,12 +113,27 @@ for (const box of boxes) {
   };
 }
 
-next.onclick = () => {
-  const task = $("#check-days input:not(:checked)");
-  task.closest(".check-task").querySelector("details").open = true;
-  task.focus({ preventScroll: true });
-  task.scrollIntoView({ block: "start" });
-};
+function revealTask(box, returning = false) {
+  const details = box.closest(".check-task").querySelector("details");
+  details.open = true;
+  const focus = returning ? details.querySelector("summary") : box;
+  focus.focus({ preventScroll: true });
+  box.scrollIntoView({ block: "start" });
+}
+
+export function showTaskContext(view, id) {
+  const task = taskForView(view, id);
+  $("#task-context").hidden = !task || view === "checklist";
+  if (!task) return;
+  if (view === "checklist") {
+    revealTask(document.getElementById(`task-${task.id}`), true);
+    return;
+  }
+  $("#task-label").textContent = task.label;
+  $("#return-task").href = `#checklist?task=${encodeURIComponent(task.id)}`;
+}
+
+next.onclick = () => revealTask($("#check-days input:not(:checked)"));
 $("#share-progress").onclick = () => {
   renderSummary();
   summary.showModal();

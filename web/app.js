@@ -1,6 +1,7 @@
 import "./home.js";
-import "./checklist.js";
-import { endpoint, isLabView, resultsFor, routeFor, stateQuery, localDay } from "./directory.mjs";
+import "./calendar.js";
+import { showTaskContext } from "./checklist.js";
+import { endpoint, isLabView, requestAdvice, resultsFor, routeFor, stateQuery } from "./directory.mjs";
 import { $, displayLayout, message, setupSizePicker, showScope, showSummary } from "./views.js";
 import { saved, showProviders, stepProfile, toggleSaved } from "./profiles.js";
 import { setupGuide } from "./guide.js";
@@ -45,11 +46,13 @@ async function load() {
   }
   request = new AbortController();
   const { signal } = request;
+  const url = endpoint(scope);
+  let response;
   displayLayout(scope.view, layout);
   $("#results").setAttribute("aria-busy", "true");
   $("#results").inert = true;
   try {
-    const response = await fetch(endpoint(scope), { signal });
+    response = await fetch(url, { signal });
     if (!response.ok) {
       const json = response.headers.get("content-type")?.includes("application/json");
       const detail = json && (await response.json()).detail;
@@ -68,8 +71,8 @@ async function load() {
     $("#heading").textContent = "Unable to load results";
     $("#pages").replaceChildren();
     showProviders([]);
-    message(error.message, "Try again", load);
-    $("#filter-help").hidden = scope.view !== "report";
+    message(error.message, "Try again", load, requestAdvice(scope.view, response?.status));
+    $("#filter-help").hidden = scope.view !== "report" || !response;
     guide.refresh();
   } finally {
     if (!signal.aborted) {
@@ -87,12 +90,13 @@ function search(value) {
 }
 
 function navigate() {
-  const { view, state } = routeFor(location.hash);
+  const { view, state, task } = routeFor(location.hash);
   $("dialog[open]")?.close();
   scope.view = view;
   guide.reset(view);
   search(state);
   window.scrollTo(0, 0);
+  showTaskContext(view, task);
 }
 
 async function changePage(page) {
@@ -122,10 +126,6 @@ $("#as-of").onchange = () => {
   scope.asOf = $("#as-of").value;
   scope.page = 1;
   load();
-};
-$("#today").onclick = () => {
-  $("#as-of").value = localDay(new Date());
-  $("#as-of").dispatchEvent(new Event("change"));
 };
 $("#help").onclick = () => $("#guide").showModal();
 

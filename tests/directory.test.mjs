@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  dateLabel, endpoint, localDay, pageLinks, readSaved, readSize, resultsFor, routeFor, stateQuery,
+  calendarDays, dateLabel, endpoint, localDay, moveCalendar, pageLinks, readSaved, readSize, resultsFor,
+  routeFor, stateQuery,
 } from "../web/directory.mjs";
 import { days, trackLabel } from "../web/setup.mjs";
 
@@ -164,6 +165,34 @@ for (const invalid of ["[", "{}", '["2"]', "[1.5]", "[0]"]) {
 
 test("calendar labels do not shift an ISO date into the previous day", () => {
   assert.equal(dateLabel("2028-02-29"), "Feb 29, 2028");
+});
+
+const reportRange = { min: "0001-01-01", max: "9999-12-01" };
+
+test("a month starting on Saturday puts its last Monday in the sixth week", () => {
+  const days = calendarDays("2026-08-15");
+  assert.equal(days[6], "2026-08-01");
+  assert.equal(days[36], "2026-08-31");
+  assert.equal(days.filter(Boolean).length, 31);
+});
+
+test("the calendar offers February 29 only in leap years, including early years", () => {
+  assert.equal(calendarDays("0004-02-01").filter(Boolean).at(-1), "0004-02-29");
+  assert.equal(calendarDays("1900-02-01").filter(Boolean).at(-1), "1900-02-28");
+  assert.equal(calendarDays("2000-02-01").filter(Boolean).at(-1), "2000-02-29");
+});
+
+test("month and year jumps stop at the last day of a shorter month", () => {
+  assert.equal(moveCalendar("2024-03-31", { months: -1 }, reportRange), "2024-02-29");
+  assert.equal(moveCalendar("2024-02-29", { months: 12 }, reportRange), "2025-02-28");
+  assert.equal(moveCalendar("2026-01-15", { months: -1 }, reportRange), "2025-12-15");
+});
+
+test("keyboard moves cross weeks and years without leaving the report date range", () => {
+  assert.equal(moveCalendar("2026-01-01", { days: -7 }, reportRange), "2025-12-25");
+  assert.equal(moveCalendar("0001-01-01", { days: -1 }, reportRange), reportRange.min);
+  assert.equal(moveCalendar("9999-11-30", { months: 1 }, reportRange), reportRange.max);
+  assert.equal(moveCalendar("9999-12-01", { days: 1 }, reportRange), reportRange.max);
 });
 
 test("Today uses the local date near midnight", () => {
