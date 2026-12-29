@@ -31,6 +31,6 @@ public class ProviderService {
         if (!code.isEmpty() && !code.matches("[A-Za-z]{2}")) {
             throw new IllegalArgumentException("Use a two-letter state code.");
         }
-        return code;
+        return code.toUpperCase(java.util.Locale.ROOT);
     }
 }

@@ -1,5 +1,7 @@
 # CMS GitHub Copilot Beginners Lab
 
+**Day 2 checkpoint.** The [Day 1 work](COURSE-MAP.md#included-day-1-bug-hunt) is included (7/21 tasks). Start with [Day 2: Tests and refactoring](labs/day2-tests-and-refactor.md). The specialty filter and report refactor are still yours to do.
+
 In this three-day virtual lab, CMS developers learn to use GitHub Copilot by maintaining a **Provider Directory**.
 
 The class meets **9:00 AM-12:00 PM Eastern Time** each day. Choose **Java** or **Python**. Both tracks use the same browser interface and exercises.

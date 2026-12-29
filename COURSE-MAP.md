@@ -5,3 +5,16 @@
 | 3. Review and extend | 9:00 AM-12:00 PM ET | Review, secure coding, instructions, skills and agents | Use the [Reviewer agent](.github/agents/reviewer.agent.md) for a security review of `findByState` / `find_by_state` and the test password. Plan and build [ISSUE-05](backlog/ISSUE-05-export-csv.md). | Continue your work or catch up from `checkpoint/day3-start`. | [Day 3: Review and extend](labs/day3-review-and-extend.md) |
 
 Before Day 3, [test your fork](README.md#test-your-fork-before-day-3).
+
+## Included: Day 1 bug hunt
+
+Both tracks include the four repairs and their regression tests. The original worksheets remain available for practice. Here is the completed lab log for this checkpoint.
+
+| Symptom | Input | Starter result | Verified result | Copilot technique | Java / Python regression test |
+| --- | --- | --- | --- | --- | --- |
+| Early expiration | PA, April 3, 2026, Cloudberry Care | Expired | Expiring soon | Compare dates on either side of the boundary | `licenseIsValidOnExpirationDate` / `test_license_is_valid_on_expiration_date` |
+| Empty state search | `va` and `VA` | 0 and 15 matches | 15 for both | Trace a state search from the browser to the query | `stateSearchIgnoresCase` / `test_state_search_ignores_case` |
+| Report won't load | All states, March 15, 2026 | HTTP 500 | 43 records, including the practice with no specialty | Compare the report with the MD control | `reportKeepsProvidersWithoutSpecialty` / `test_report_keeps_providers_without_specialty` |
+| Missing providers | MD, page 2, 10 per page | No rows | The final practice appears | Walk through the page boundaries | `lastPageIncludesRemainingProviders` / `test_last_page_includes_remaining_providers` |
+
+Python also includes the direct-call page number demonstration and `test_search_accepts_a_text_page_number`. The first day added four Java and five Python cases to the original 20 tests per track.
