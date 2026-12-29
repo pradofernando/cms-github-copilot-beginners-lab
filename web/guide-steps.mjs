@@ -26,7 +26,7 @@ const checklist = [
   {
     title: "Record your own progress",
     why: "Earlier days marked Included come with the checkpoint. You control the remaining checkmarks.",
-    tryIt: "Check a task after verifying it. Uncheck it to revisit it. Next up takes you to the first unfinished task.",
+    tryIt: "Choose Details for steps, a completion check and a Copilot hint. Next up opens your first unfinished task.",
     target: "#check-days input:enabled",
     prompt: "Ask me for evidence that I completed my current lab step. Help me identify one more check without giving away the solution.",
   },
