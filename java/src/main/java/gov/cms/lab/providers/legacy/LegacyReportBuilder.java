@@ -31,7 +31,7 @@ public class LegacyReportBuilder {
         List<Entry> entries = new ArrayList<>();
         for (int i = 0; i < rows.size(); i++) {
             Provider provider = rows.get(i);
-            String specialty = provider.specialty().trim();
+            String specialty = provider.specialty() == null ? "Not listed" : provider.specialty().trim();
             String description = specialty + " | " + provider.state();
             String standing = provider.status();
             if ("ACTIVE".equals(standing)) {
@@ -53,7 +53,7 @@ public class LegacyReportBuilder {
         }
         List<T> result = new ArrayList<>();
         long start = (long) (page - 1) * pageSize;
-        if (start + pageSize > rows.size()) return result;
+        if (start >= rows.size()) return result;
         for (long i = start; i < rows.size() && i < start + pageSize; i++) {
             result.add(rows.get((int) i));
         }
